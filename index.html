@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ซิหลูด สติ๊กเกอร์</title>
+<meta name="description" content="สติ๊กเกอร์น้ำตาคลอ 5 ลาย กันน้ำ เคลือบเงา กระดาษมุกขาวนวล แผ่นละ 25฿ เซ็ตละ 99฿ พรีออเดอร์ ลายละ 50 แผ่น">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kriszaaa.github.io/sihlud/">
+<meta property="og:title" content="ซิหลูด The silhouette collection">
+<meta property="og:description" content="สติ๊กเกอร์น้ำตาคลอ 5 ลาย แผ่นละ 25฿ เซ็ตละ 99฿ พรีออเดอร์ ลายละ 50 แผ่น">
+<meta property="og:image" content="https://kriszaaa.github.io/sihlud/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f39a3b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;0,800;0,900;1,900&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  เพื่อนแซวกันข้างกำแพง — กวน ขี้เล่น ไม่หยาบ
+   IDEA   กำแพงหน้าร้านที่โดนแปะสติ๊กเกอร์ทับกันมั่วๆ แล้วแต่ละลายก็ถูก "ตบแปะ" ลงมาทีละแผ่นตอนเลื่อน
+   PICTURE ตัวสติ๊กเกอร์จริง ใหญ่ เต็มจอ บนพื้นสีของมันเอง พร้อมแสงเงามุกวิ่งผ่านตามการเลื่อน
+   COLOUR ปูนเปลือย + หมึกดำ + มุกขาวนวล แต่ละลายได้พื้นสีของตัวเอง (ผักกาด/น้ำตาลม้า/จันทร์/ซุปเผ็ด/ส้มแมว) เทปเหลืองเตือนภัยเป็นสีเร่ง
+   TYPE/LAYOUT Kanit หนาเตอะแบบป้ายสเปรย์ + Anuphan อ่านง่าย / ฮีโร่ตัวหนังสือยักษ์โดนแปะทับ แล้วหนึ่งลายหนึ่งจอ ปิดท้ายด้วยตะกร้า+ฟอร์มคอลัมน์เดียว */
+:root{color-scheme:light dark;--wall:light-dark(#d8d5cf,#22211f);--ink:light-dark(#151413,#f3f0ea);--pearl:#fbf7ef;--tape:#f39a3b;--paper:light-dark(#f6f3ed,#1b1a19);--line:light-dark(rgba(0,0,0,.16),rgba(255,255,255,.18));--muted:light-dark(#57534d,#b9b3aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Kanit,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:3px}
+.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--wall) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.logo{font:900 26px/1 Kanit,sans-serif;text-decoration:none;transform:rotate(-3deg);background:var(--ink);color:var(--wall);padding:4px 10px 6px;border-radius:6px}
+nav .links{display:flex;gap:16px;margin-inline-start:auto;font-weight:600}
+nav .links a{text-decoration:none;padding:10px 2px}
+.cartpill{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--tape);color:#151413;font-weight:600;cursor:pointer;white-space:nowrap}
+@media(max-width:520px){nav .links a:first-child{display:none}}
+/* hero */
+.hero{position:relative;padding:clamp(18px,3vw,40px) max(4vw,14px) 0}
+.wall{position:relative;height:clamp(300px,48vw,620px);display:grid;place-items:center}
+.word{font:900 clamp(108px,27vw,400px)/.8 Kanit,sans-serif;letter-spacing:-.04em;user-select:none;transform:rotate(-4deg)}
+.slap{--w:clamp(96px,17vw,220px);position:absolute;width:var(--w);animation:slap .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i)*.14s + .2s)}
+.slap .stk{width:100%}
+.slap.main{--w:clamp(176px,31vw,380px);left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/2);z-index:2}
+.badge{position:absolute;right:-4%;bottom:-3%;background:var(--ink);color:var(--wall);font:800 clamp(13px,1.4vw,18px)/1 Kanit,sans-serif;padding:8px 12px;border-radius:999px;transform:rotate(8deg);white-space:nowrap}
+@keyframes slap{from{opacity:0;transform:scale(1.8) rotate(calc(var(--r) + 30deg))}to{opacity:1;transform:scale(1) rotate(var(--r))}}
+.slap{transform:rotate(var(--r))}
+.tape{margin:6px calc(max(4vw,14px)*-1) 0;background:var(--tape);color:#151413;border-block:3px solid #151413;transform:rotate(-1.6deg);overflow:hidden;white-space:nowrap}
+.tape div{display:inline-block;padding:8px 0;font:800 clamp(18px,2.4vw,26px)/1.2 Kanit,sans-serif;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.intro{max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,90px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.intro h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+.intro p{font-size:17px;max-width:46ch;margin:16px 0 0;color:var(--muted)}
+.pre{margin:20px 0 0;font:800 20px/1.3 Kanit,sans-serif;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;background:var(--paper)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{min-height:52px;padding:0 24px;border-radius:14px;border:2px solid var(--ink);font:800 18px/1 Kanit,sans-serif;cursor:pointer;background:var(--ink);color:var(--wall);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-flex;align-items:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--tape);color:#151413}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+/* sticker */
+.stk{position:relative;aspect-ratio:1;background:var(--pearl);border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 26px 40px -20px rgba(0,0,0,.55),0 6px 10px -6px rgba(0,0,0,.35)}
+.stk.sq{border-radius:7%}
+.stk img{display:block;width:100%;height:100%;object-fit:contain;padding:4%;mix-blend-mode:multiply}
+.stk::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.42) 46%,rgba(255,244,222,.2) 52%,transparent 63%),radial-gradient(circle at 28% 22%,rgba(255,255,255,.22),transparent 50%);background-size:320% 100%,100% 100%;background-position:calc(var(--p,.5)*100%) 0,0 0}
+/* drops */
+.drop{--e:1;position:relative;overflow:hidden;min-height:min(100vh,940px);background:var(--c);color:#151413;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.drop:nth-of-type(even) .holder{order:2}
+.bgw{position:absolute;left:0;top:50%;white-space:nowrap;font:900 clamp(96px,19vw,280px)/1 Kanit,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.16);transform:translate(calc((.5 - var(--p,.5))*36% - 10%),-50%);pointer-events:none;user-select:none}
+.holder{position:relative;justify-self:center;width:min(84vw,540px);transform:translateY(calc((1 - var(--e))*110px)) rotate(calc(var(--r) + (1 - var(--e))*-32deg)) scale(calc(.7 + .3*var(--e)))}
+.copy{position:relative;max-width:460px}
+.kicker{font-weight:600;font-size:15px;margin:0 0 10px}
+.copy h2{font-size:clamp(36px,5vw,52px);font-weight:900}
+.copy .line{font-size:clamp(17px,2vw,20px);margin:14px 0 18px}
+.spec{margin:0 0 22px;padding:0;list-style:none;font-size:15px;display:flex;flex-wrap:wrap;gap:6px}
+.spec li{background:rgba(255,255,255,.55);border-radius:8px;padding:3px 10px}
+.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.price{font:900 40px/1 Kanit,sans-serif;white-space:nowrap}
+.step{display:inline-flex;align-items:center;border:2px solid #151413;border-radius:14px;background:var(--pearl);overflow:hidden}
+.step button{width:48px;height:48px;border:0;background:none;font:800 24px/1 Kanit,sans-serif;cursor:pointer;color:#151413}
+.step output{min-width:36px;text-align:center;font:800 20px/1 Kanit,sans-serif;color:#151413}
+.incart{font-weight:600;font-size:15px;min-height:1.6em}
+@media(max-width:760px){.drop{grid-template-columns:1fr;min-height:0}.drop:nth-of-type(even) .holder{order:0}.copy{justify-self:center;width:100%}}
+/* order */
+.order{background:var(--paper);padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.order>h2{max-width:1240px;margin:0 auto 8px;font-size:clamp(36px,5vw,52px);font-weight:900}
+.order>p{max-width:1240px;margin:0 auto 32px;color:var(--muted)}
+.ogrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.ogrid{grid-template-columns:1fr}}
+.panel{border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);background:var(--wall);box-shadow:6px 6px 0 var(--ink)}
+.panel h3{font-size:26px;font-weight:800;margin-bottom:14px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row .stk{width:52px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.row .stk img{padding:2%}
+.row b{display:block;font-family:Kanit;font-weight:600;font-size:17px}
+.row small{color:var(--muted)}
+.row .amt{font-weight:600;white-space:nowrap;text-align:right}
+.empty{padding:18px 0;color:var(--muted)}
+.setbox{margin:18px 0;padding:16px;border-radius:16px;background:var(--tape);color:#151413;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.setbox b{font:800 20px/1.2 Kanit,sans-serif}
+.setbox small{display:block}
+.swap{display:none;margin-top:8px;border:2px dashed #151413;background:transparent;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600;color:#151413}
+.swap.on{display:inline-block}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:8px}
+.tot span:nth-child(even){text-align:right;white-space:nowrap}
+.tot .grand{font:900 28px/1.2 Kanit,sans-serif;padding-top:8px;border-top:2px solid var(--ink);margin-top:6px}
+.ship{margin-top:14px;font-size:15px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+label span.opt{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;font-size:16px;padding:12px 14px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--paper)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.err{color:#c0262d;font-weight:400;font-size:14px;min-height:0}
+:root[data-theme=dark] .err{color:#ff8a8f}
+.hidden{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.nw{display:inline-block}
+.qr{width:min(100%,260px);margin:4px auto 10px;background:#fff;padding:10px;border-radius:14px;border:2px solid var(--ink)}
+.qr svg{display:block;width:100%;height:auto}
+.payamt{text-align:center;font:900 44px/1 Kanit,sans-serif;margin:6px 0}
+.center{text-align:center}
+.drop-in{display:grid;place-items:center;gap:6px;border:2px dashed var(--ink);border-radius:16px;padding:18px;cursor:pointer;text-align:center;font-weight:600}
+.drop-in input{position:absolute;opacity:0;width:1px;height:1px}
+.drop-in img{max-height:220px;max-width:100%;border-radius:10px}
+.link{background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px 0;font-weight:600}
+.done h3{font-size:34px}
+.fine{margin:0;font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);max-width:1240px;margin:28px auto 0}
+footer{padding:40px max(5vw,16px);border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer .logo{display:inline-block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--wall);padding:12px 20px;border-radius:999px;font-weight:600;z-index:30;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.holder{transform:rotate(var(--r))!important}.bgw{transform:translate(-10%,-50%)!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">ซิหลูด</a>
+  <div class="links"><a href="#d-cat">ดูทุกลาย</a><a href="#order">สั่งซื้อ</a></div>
+  <button class="cartpill" id="pill" type="button">ตะกร้าว่าง</button>
+</nav>
+
+<header class="hero noise" id="top">
+  <div class="wall" id="wall"><div class="word" aria-hidden="true">ซิหลูด</div></div>
+  <div class="tape" aria-hidden="true"><div id="tapeTxt"></div></div>
+  <div class="intro">
+    <div>
+      <h1><span class="nw">สติ๊กเกอร์</span><span class="nw">ชวนแบบอ้อมๆ</span> <span class="nw">สำหรับคน</span><span class="nw">ไม่กล้าชวนตรงๆ</span></h1>
+      <p>นำทีมโดยแมวส้มที่ชวนไปดูแมวที่ห้อง ตามด้วยเพื่อนน้ำตาคลออีก 4 ตัว ชวนกินสุกี้ ชวนกินมาม่า… ติดขวดน้ำ ติดโน้ตบุ๊ก แล้วรอดูว่าใครจะเก็ตก่อน</p>
+      <p class="pre" id="preLine"></p>
+      <div class="ctas">
+        <a class="btn" href="#d-cat">เลือกทีละลาย 25฿</a>
+        <button class="btn alt" type="button" id="heroSet">เอาเซ็ตแมวอยู่นี่ 99฿</button>
+      </div>
+    </div>
+    <ul class="chips" aria-label="สเปคสติ๊กเกอร์">
+      <li>กันน้ำ</li><li>เคลือบเงา</li><li>กระดาษมุกขาวนวล ไม่ใช่สีรุ้ง</li><li>ไดคัท 50% แกะง่าย</li><li>ขนาด 5 ซม.</li><li id="preChip">พรีออเดอร์ ลายละ 50 แผ่น</li>
+    </ul>
+  </div>
+</header>
+
+<main id="drops"></main>
+
+<section class="order" id="order">
+  <h2>หยิบแล้ว จ่ายเลย</h2>
+  <p id="orderSub">ค่าส่งเหมา 30฿ ทั่วประเทศ ซื้อครบ 199฿ ส่งฟรี</p>
+  <div class="ogrid">
+    <div class="panel">
+      <h3>ตะกร้า</h3>
+      <div id="rows"></div>
+      <div class="setbox">
+        <div><b>เซ็ตแมวอยู่นี่ ครบ 5 ลาย 99฿</b><small>แยกซื้อ 125฿ เซ็ตนี้ถูกกว่า 26฿</small>
+          <button class="swap" type="button" id="swap">เปลี่ยน 5 ลายที่หยิบไว้เป็นเซ็ต ประหยัด 26฿</button></div>
+        <div class="step" data-id="set"><button type="button" data-d="-1" aria-label="ลดเซ็ต">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่มเซ็ต">+</button></div>
+      </div>
+      <div class="tot" id="tot"></div>
+      <div class="ship"><span id="shipMsg"></span><div class="bar"><i id="shipBar"></i></div></div>
+    </div>
+
+    <div class="panel" id="stepForm">
+      <h3>ส่งไปที่ไหนดี</h3>
+      <form id="f" novalidate>
+        <label>ชื่อผู้รับ<input name="name" autocomplete="name" required></label>
+        <div class="two">
+          <label>เบอร์โทร<input name="phone" inputmode="tel" autocomplete="tel" required></label>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>IG หรือ LINE <span class="opt">ไว้ส่งเลขพัสดุ</span><input name="contact"></label>
+        </div>
+        <label>ที่อยู่<textarea name="addr" autocomplete="street-address" required></textarea></label>
+        <div class="two">
+          <label>รหัสไปรษณีย์<input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label>
+          <label>ฝากบอกร้าน <span class="opt">ไม่บังคับ</span><input name="note"></label>
+        </div>
+        <div class="err" id="ferr" role="alert"></div>
+        <button class="btn" id="toPay" type="submit">ไปหน้าจ่ายเงิน</button>
+        <p class="fine">ชื่อ เบอร์ และที่อยู่ใช้เพื่อจัดส่งและติดต่อเรื่องออเดอร์นี้เท่านั้น</p>
+      </form>
+    </div>
+
+    <div class="panel hidden" id="stepPay">
+      <h3>สแกนจ่ายด้วยพร้อมเพย์</h3>
+      <div class="payamt" id="payAmt"></div>
+      <div class="qr" id="qr" role="img" aria-label="QR พร้อมเพย์"></div>
+      <p class="center">พร้อมเพย์ <span id="ppTxt">081-234-5678</span> ร้านซิหลูด<br>QR นี้ใส่ยอดให้แล้ว สแกนแล้วกดโอนได้เลย</p>
+      <label class="drop-in" id="slipBox"><input type="file" accept="image/*" id="slip"><span id="slipTxt">แตะเพื่อแนบสลิป</span><img id="slipImg" class="hidden" alt="สลิปที่แนบ"></label>
+      <div class="err" id="perr" role="alert"></div>
+      <div class="ctas"><button class="btn" type="button" id="send" disabled>ส่งออเดอร์</button><button class="link" type="button" id="back">แก้ที่อยู่</button></div>
+    </div>
+
+    <div class="panel hidden done" id="stepDone">
+      <h3>ได้ออเดอร์แล้ว</h3>
+      <p>เลขออเดอร์ <b id="oid"></b> ยอด <b id="oamt"></b></p>
+      <p>ส่งถึง <b id="oname"></b><br><span id="oaddr"></span></p>
+      <p>ร้านจะเช็กสลิปให้ก่อน แล้วเริ่มส่งวันที่ <b id="oship"></b> เลขพัสดุจะส่งไปทาง <span id="ocontact"></span></p>
+      <button class="btn alt" type="button" id="again">สั่งอีกรอบ</button>
+    </div>
+  </div>
+  <p class="note hidden" id="demoNote">เดโม: เลขพร้อมเพย์ 081-234-5678 เป็นตัวอย่าง ออเดอร์ที่กดส่งในหน้านี้ยังไม่ถูกส่งไปที่ร้าน</p>
+</section>
+
+<footer>
+  <a class="logo" href="#top">ซิหลูด</a>
+  <span>ซิหลูด มาจาก silhouette ออกเสียงแบบเรา</span>
+  <span>สติ๊กเกอร์กันน้ำ เคลือบเงา กระดาษมุกขาวนวล ไดคัท 50%</span>
+  <span>สั่งผ่านเว็บนี้ จ่ายด้วยพร้อมเพย์</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const P=[
+ {id:'cat',name:'แมวอยู่นี่',alt:'แมวส้มอ้วนน้ำตาคลอ ตัวหนังสือ มาดูแมวที่ห้องเราไหม',line:'แมวมีจริง สาบาน มาดูแมวเฉยๆ ไม่มีอะไรเลย',sq:0,c:'#f6a94a',r:-3},
+ {id:'mk',name:'สุกี้น้ำอะไรแห้ง',alt:'หม้อสุกี้ผักเต็มหม้อ ตัวหนังสือ ไปกิน MK กันมั้ย',line:'ชวนแบบนี้ ถ้าไม่ไปคือใจร้ายนะ ผักกาดรอแล้ว',sq:0,c:'#9fcd5f',r:-4},
+ {id:'moon',name:'ราหูไม่อมจันทร์',alt:'พระจันทร์สีเหลืองน้ำตาคลอ ตัวหนังสือภาษาไทยรอบวง',line:'สารภาพแบบอ้อมโลก ให้พระจันทร์พูดแทน ส่วนเราขอแอบเขิน',sq:0,c:'#f3d34a',r:-2},
+ {id:'ramen',name:'รามยอนอืดแล้ว',alt:'หม้อราเมียนไข่ดาวสองฟองหน้าเศร้า ตัวหนังสือเกาหลี ราเมียนมอกโก กัลแร',line:'ประโยคเกาหลีชวนกินมาม่า ที่ทุกคนรู้ว่าไม่ได้หมายถึงมาม่า',sq:0,c:'#ec6a4c',r:5},
+ {id:'horse',name:'อาชาล่องลอย',alt:'ม้าน้ำตาคลอ ตัวหนังสือ ในวันที่เธอขอลา เรามีแต่ม้า เราขอโทษ',line:'เธอขอลา แต่เรามีแต่ม้า หาลาไม่ทันจริงๆ ขอโทษนะ',sq:1,c:'#c49a72',r:3}];
+const SINGLE=25,SET=99,SHIP=30,FREE=199,API=(window.SIHLUD_API_URL||'').trim();
+let PP='0812345678',stock=null,slipFile=null;
+const DEMO=!!window.SIHLUD_DEMO;
+let pre={open:true,closeAt:'2027-01-20T16:59:00.000Z',shipDate:'2027-01-30'};
+const isClosed=()=>!pre.open||(!!pre.closeAt&&Date.now()>Date.parse(pre.closeAt));
+const thDate=v=>v?new Date(v.length===10?v+'T00:00:00+07:00':v).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}):'';
+const $=s=>document.querySelector(s);
+const stk=(p,big)=>`<div class="stk${p.sq?' sq':''}"><img src="img/${p.id}.jpg" alt="${big?p.alt:''}" ${big?'':'aria-hidden="true"'} loading="${big?'lazy':'eager'}"></div>`;
+const baht=n=>n.toLocaleString('th-TH')+'฿';
+
+/* hero collage */
+const spots={mk:[2,4],horse:[7,54],moon:[76,2],ramen:[74,50]};
+const others=P.slice(1).map((p,i)=>`<div class="slap" style="left:min(${spots[p.id][0]}%,calc(100% - var(--w)));top:${spots[p.id][1]}%;--i:${i};--r:${p.r*3}deg">${stk(p,0)}</div>`).join('');
+$('#wall').insertAdjacentHTML('beforeend',others+`<div class="slap main" style="--i:4.6;--r:-6deg">${stk(P[0],0)}</div>`);
+applyPre();
+
+/* drops */
+$('#drops').innerHTML=P.map((p,i)=>`<section class="drop" id="d-${p.id}" style="--c:${p.c};--r:${p.r}deg" aria-labelledby="h-${p.id}">
+ <div class="bgw" aria-hidden="true">${p.name} ${p.name}</div>
+ <div class="holder">${stk(p,1)}</div>
+ <div class="copy"><p class="kicker">${i?`ลาย ${i+1} จาก 5`:"ลาย 1 จาก 5"}</p><h2 id="h-${p.id}">${p.name}</h2><p class="line">${p.line}</p>
+ <ul class="spec"><li>ไดคัท${p.sq?'สี่เหลี่ยม 5×5 ซม.':'วงกลม 5 ซม.'}</li><li>กันน้ำ</li><li>เคลือบเงา</li><li>มุกขาวนวล</li></ul>
+ <div class="buy"><span class="price">25฿</span><div class="step" data-id="${p.id}"><button type="button" data-d="-1" aria-label="ลด ${p.name}">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่ม ${p.name}">+</button></div></div>
+ <div class="incart" data-for="${p.id}"></div></div></section>`).join('');
+
+/* cart */
+let cart={};try{cart=JSON.parse(localStorage.getItem('slc')||'{}')}catch(e){}
+const q=id=>cart[id]||0;
+function totals(){const singles=P.reduce((s,p)=>s+q(p.id),0);const sub=singles*SINGLE+q('set')*SET;const ship=sub===0||sub>=FREE?0:SHIP;return{singles,sub,ship,total:sub+ship,count:singles+q('set')*5}}
+let tId;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tId);tId=setTimeout(()=>t.classList.remove('on'),1600)}
+function setQ(id,n){cart[id]=Math.max(0,Math.min(99,n));try{localStorage.setItem('slc',JSON.stringify(cart))}catch(e){}render()}
+function render(){
+ document.querySelectorAll('.step').forEach(s=>s.querySelector('output').textContent=q(s.dataset.id));
+ document.querySelectorAll('.incart').forEach(d=>{const id=d.dataset.for,n=q(id),left=stock?stock[id]:null;d.textContent=[n?`อยู่ในตะกร้า ${n} ใบ`:'',left===0?'หมดแล้ว':left!=null&&left<=20?`เหลือ ${left} ใบ`:''].filter(Boolean).join(' / ')});
+ const T=totals();
+ const items=P.filter(p=>q(p.id)).map(p=>`<div class="row">${stk(p,0)}<div><b>${p.name}</b><small>${q(p.id)} × 25฿</small></div><span class="amt">${baht(q(p.id)*SINGLE)}</span></div>`);
+ if(q('set'))items.push(`<div class="row"><div class="stk"><img src="img/cat.jpg" alt=""></div><div><b>เซ็ตแมวอยู่นี่ ครบ 5 ลาย</b><small>${q('set')} × 99฿</small></div><span class="amt">${baht(q('set')*SET)}</span></div>`);
+ $('#rows').innerHTML=items.length?items.join(''):'<p class="empty">ยังไม่ได้หยิบอะไรเลย เลื่อนขึ้นไปเลือกลาย หรือเอาครบเซ็ตด้านล่าง</p>';
+ $('#tot').innerHTML=`<span>ค่าสติ๊กเกอร์</span><span>${baht(T.sub)}</span><span>ค่าส่ง</span><span>${T.sub===0?'-':T.ship?baht(T.ship):'ส่งฟรี'}</span><span class="grand">รวม</span><span class="grand">${baht(T.total)}</span>`;
+ const left=FREE-T.sub;
+ $('#shipMsg').textContent=T.sub===0?'ซื้อครบ 199฿ ส่งฟรี':left>0?`อีก ${baht(left)} ส่งฟรี`:'ได้ส่งฟรีแล้ว';
+ $('#shipBar').style.width=Math.min(100,T.sub/FREE*100)+'%';
+ $('#swap').classList.toggle('on',P.every(p=>q(p.id)>=1));
+ $('#pill').textContent=T.count?`ตะกร้า ${T.count} ใบ ${baht(T.total)}`:'ตะกร้าว่าง';
+ $('#toPay').disabled=!T.sub||isClosed();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.step button');if(!b)return;const id=b.parentElement.dataset.id,d=+b.dataset.d;if(d>0&&!fits(id))return;setQ(id,q(id)+d);if(d>0)toast(id==='set'?'หยิบเซ็ตแมวอยู่นี่แล้ว':`หยิบ ${P.find(p=>p.id===id).name} แล้ว`)});
+$('#swap').onclick=()=>{P.forEach(p=>cart[p.id]--);setQ('set',q('set')+1);toast('เปลี่ยนเป็นเซ็ตแล้ว ประหยัด 26฿')};
+$('#heroSet').onclick=()=>{if(!fits('set'))return;setQ('set',q('set')+1);toast('หยิบเซ็ตแมวอยู่นี่แล้ว');$('#order').scrollIntoView()};
+$('#pill').onclick=()=>$('#order').scrollIntoView();
+
+/* stock + live config */
+function fits(id){if(isClosed()){toast('ปิดรับพรีออเดอร์แล้ว');return false}if(!stock)return true;const ids=id==='set'?P.map(p=>p.id):[id];
+ for(const k of ids){const left=stock[k]-q(k)-q('set');if(left<1){const name=P.find(p=>p.id===k).name;toast(stock[k]?`${name} เหลือแค่ ${stock[k]} ใบ`:`${name} หมดแล้ว`);return false}}return true}
+function ppFmt(){const d=PP.replace(/\D/g,'');return d.length===10?d.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'):d}
+function applyPre(){const sets=stock?Math.min(...P.map(p=>stock[p.id])):null,ship=thDate(pre.shipDate),close=thDate(pre.closeAt),shut=isClosed();
+ const t=shut?'ปิดรับพรีออเดอร์แล้ว / ขอบคุณทุกคนที่สั่งนะ / ':sets===0?'SOLD OUT / เซ็ตครบหมดแล้ว เหลือบางลาย / ':`PRE-ORDER / เริ่มส่ง ${ship} / ${sets!=null?`เซ็ตครบเหลืออีก ${sets} ชุด`:'ลายละ 50 แผ่นเท่านั้น'} / ปิดรับ ${close} / `;
+ $('#tapeTxt').textContent=t.repeat(6);
+ $('#preLine').textContent=shut?'ปิดรับพรีออเดอร์แล้ว ขอบคุณทุกคนที่สั่งนะ':`พรีออเดอร์ถึง ${close} เริ่มส่ง ${ship}`;
+ $('#orderSub').textContent=(shut?'ปิดรับพรีออเดอร์แล้ว':`พรีออเดอร์ เริ่มส่ง ${ship}`)+' ค่าส่งเหมา 30฿ ทั่วประเทศ ซื้อครบ 199฿ ส่งฟรี';
+ $('#oship').textContent=ship}
+$('#demoNote').classList.toggle('hidden',!DEMO||!!API);
+if(API)fetch(API).then(r=>r.json()).then(d=>{if(!d.ok)return;stock=d.stock;if(d.promptpay)PP=String(d.promptpay);if(d.preorder)pre=d.preorder;applyPre();render()}).catch(()=>{});
+
+/* scroll-driven sticker slap */
+const drops=[...document.querySelectorAll('.drop')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf=0;
+function tick(){raf=0;const vh=innerHeight;for(const d of drops){const r=d.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));const e=Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));d.style.setProperty('--p',p.toFixed(3));d.style.setProperty('--e',e.toFixed(3))}}
+if(!still){addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick()}
+
+/* form */
+const f=$('#f');let order=null;
+try{const s=JSON.parse(localStorage.getItem('slf')||'{}');for(const k in s)if(f.elements[k])f.elements[k].value=s[k]}catch(e){}
+f.oninput=()=>{try{localStorage.setItem('slf',JSON.stringify(Object.fromEntries(new FormData(f))))}catch(e){}};
+f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));for(const k in v)v[k]=v[k].trim();
+ const T=totals();let m='';
+ if(isClosed())m='ปิดรับพรีออเดอร์แล้ว';
+ else if(!API&&!DEMO)m='ระบบรับออเดอร์ยังไม่เปิด กลับมาใหม่เร็วๆ นี้นะ';
+ else if(!T.sub)m='ตะกร้ายังว่าง เลือกลายก่อนนะ';
+ else if(!v.name)m='ใส่ชื่อผู้รับด้วย';
+ else if(!/^0\d{8,9}$/.test(v.phone.replace(/[\s-]/g,'')))m='เบอร์โทรต้องเป็นตัวเลข 9-10 หลัก ขึ้นต้นด้วย 0';
+ else if(v.addr.length<10)m='ที่อยู่สั้นไป ใส่บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัดด้วย';
+ else if(!/^\d{5}$/.test(v.zip))m='รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก';
+ $('#ferr').textContent=m;if(m)return;
+ order={...v,total:T.total};
+ $('#payAmt').textContent=baht(T.total);
+ try{const qr=qrcode(0,'M');qr.addData(promptpay(PP,T.total));qr.make();$('#qr').innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(err){$('#qr').textContent='สร้าง QR ไม่ได้ โอนเข้าพร้อมเพย์ '+ppFmt()+' ตามยอดนี้ได้เลย'}
+ $('#ppTxt').textContent=ppFmt();
+ show('#stepPay');
+};
+function show(id){['#stepForm','#stepPay','#stepDone'].forEach(s=>$(s).classList.toggle('hidden',s!==id));$(id).scrollIntoView({block:'start'})}
+$('#back').onclick=()=>show('#stepForm');
+$('#slip').onchange=e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){$('#perr').textContent='สลิปต้องเป็นไฟล์รูปภาพ';return}
+ slipFile=file;$('#perr').textContent='';const img=$('#slipImg');img.src=URL.createObjectURL(file);img.classList.remove('hidden');$('#slipTxt').textContent='แนบสลิปแล้ว แตะเพื่อเปลี่ยน';$('#send').disabled=false};
+function done(id,total){$('#oid').textContent=id;$('#oamt').textContent=baht(total);$('#oname').textContent=order.name;$('#oaddr').textContent=order.addr+' '+order.zip;$('#ocontact').textContent=order.contact||('เบอร์ '+order.phone);
+ cart={};try{localStorage.removeItem('slc')}catch(e){}render();show('#stepDone')}
+async function shrink(file){try{const bmp=await createImageBitmap(file);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
+ catch(e){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}}
+$('#send').onclick=async()=>{
+ if(!API&&DEMO){done('SL-'+Date.now().toString(36).slice(-5).toUpperCase(),order.total);return}
+ const btn=$('#send');btn.disabled=true;btn.textContent='กำลังส่ง…';$('#perr').textContent='';
+ try{const items={...cart};const {total,website,...customer}=order;
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({items,customer,website,slip:{data:await shrink(slipFile)}})}).then(r=>r.json());
+  if(r.ok){done(r.id,r.total);return}
+  if(r.error==='out_of_stock'){stock=r.stock;applyPre();render()}
+  if(r.error==='closed'){pre.open=false;applyPre();render()}
+  $('#perr').textContent=r.message||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง';
+ }catch(e){$('#perr').textContent='ส่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วกดส่งอีกครั้ง'}
+ btn.disabled=false;btn.textContent='ส่งออเดอร์'};
+$('#again').onclick=()=>{$('#slipImg').classList.add('hidden');$('#slip').value='';$('#slipTxt').textContent='แตะเพื่อแนบสลิป';$('#send').disabled=true;slipFile=null;show('#stepForm');$('#drops').scrollIntoView()};
+
+/* PromptPay EMVCo payload */
+function tlv(id,v){return id+String(v.length).padStart(2,'0')+v}
+function crc(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function promptpay(phone,amt){const acc='0066'+phone.replace(/\D/g,'').replace(/^0/,'');const s=tlv('00','01')+tlv('01','12')+tlv('29',tlv('00','A000000677010111')+tlv('01',acc))+tlv('58','TH')+tlv('53','764')+tlv('54',amt.toFixed(2))+'6304';return s+crc(s)}
+render();
+}
+</script>
+</body>
+</html>

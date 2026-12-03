@@ -62,11 +62,7 @@ function setup() {
     config.appendRow([k, v]);
   });
 
-  const props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('SLIP_FOLDER_ID')) {
-    const folder = Drive.Files.create({ name: 'ซิหลูด สลิป', mimeType: 'application/vnd.google-apps.folder' }, null, { fields: 'id' });
-    props.setProperty('SLIP_FOLDER_ID', folder.id);
-  }
+  ensureSlipFolder();
   const def = ss.getSheetByName('Sheet1') || ss.getSheetByName('ชีต1');
   if (def && ss.getSheets().length > 1 && def.getLastRow() === 0) ss.deleteSheet(def);
 }
@@ -235,6 +231,20 @@ function nextOrderId() {
   const n = Number(props.getProperty('SEQ') || 0) + 1;
   props.setProperty('SEQ', String(n));
   return 'SL-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd') + '-' + String(n).padStart(4, '0');
+}
+// โฟลเดอร์เก็บสลิป: สร้างผ่าน Drive API เพื่อให้สิทธิ์แบบแคบ (drive.file) มองเห็น
+// ถ้าโฟลเดอร์เดิมหาย ถูกลบ หรือสร้างด้วยวิธีที่สิทธิ์แคบมองไม่เห็น จะสร้างโฟลเดอร์ใหม่ให้
+function ensureSlipFolder() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SLIP_FOLDER_ID');
+  if (id) {
+    try {
+      if (!Drive.Files.get(id, { fields: 'id,trashed' }).trashed) return id;
+    } catch (err) { /* มองไม่เห็น: สร้างใหม่ */ }
+  }
+  const folder = Drive.Files.create({ name: 'ซิหลูด สลิปออเดอร์', mimeType: 'application/vnd.google-apps.folder' }, null, { fields: 'id' });
+  props.setProperty('SLIP_FOLDER_ID', folder.id);
+  return folder.id;
 }
 function slipFolderId() {
   const id = PropertiesService.getScriptProperties().getProperty('SLIP_FOLDER_ID');

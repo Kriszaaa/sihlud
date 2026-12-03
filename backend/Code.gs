@@ -260,3 +260,20 @@ function fail(code, message) { const e = new Error(message); e.code = code; retu
 function json(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+/* ---------- เช็กว่าระบบพร้อม: รันจากหน้า Apps Script ได้ทุกเมื่อ ---------- */
+function checkSetup() {
+  const cfg = readConfig();
+  const stock = readStock().left;
+  const folder = DriveApp.getFolderById(slipFolderId());
+  const report = {
+    orders: sheet('Orders').getLastRow() - 1,
+    stock: stock,
+    slipFolder: folder.getName(),
+    promptpay: String(cfg.promptpay || ''),
+    notifyEmail: String(cfg.notify_email || ''),
+    preorder: preorder(cfg),
+  };
+  console.log(JSON.stringify(report, null, 2));
+  return report;
+}

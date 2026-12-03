@@ -73,7 +73,7 @@ nav .links a{text-decoration:none;padding:10px 2px}
 .drop{--e:1;position:relative;overflow:hidden;min-height:min(100vh,940px);background:var(--c);color:#151413;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .drop:nth-of-type(even) .holder{order:2}
 .bgw{position:absolute;left:0;top:50%;white-space:nowrap;font:900 clamp(96px,19vw,280px)/1 Kanit,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.16);transform:translate(calc((.5 - var(--p,.5))*36% - 10%),-50%);pointer-events:none;user-select:none}
-.holder{position:relative;justify-self:center;width:min(84vw,540px);transform:translateY(calc((1 - var(--e))*110px)) rotate(calc(var(--r) + (1 - var(--e))*-32deg)) scale(calc(.7 + .3*var(--e)))}
+.holder{justify-self:center;width:min(84vw,540px);transform:translateY(calc((1 - var(--e))*110px)) rotate(calc(var(--r) + (1 - var(--e))*-32deg)) scale(calc(.7 + .3*var(--e)))}
 .copy{position:relative;max-width:460px}
 .kicker{font-weight:600;font-size:15px;margin:0 0 10px}
 .copy h2{font-size:clamp(36px,5vw,52px);font-weight:900}
@@ -85,6 +85,10 @@ nav .links a{text-decoration:none;padding:10px 2px}
 .step{display:inline-flex;align-items:center;border:2px solid #151413;border-radius:14px;background:var(--pearl);overflow:hidden}
 .step button{width:48px;height:48px;border:0;background:none;font:800 24px/1 Kanit,sans-serif;cursor:pointer;color:#151413}
 .step output{min-width:36px;text-align:center;font:800 20px/1 Kanit,sans-serif;color:#151413}
+.holder{position:relative}
+.drop.soldout .stk{filter:grayscale(.85)}
+.drop.soldout .holder::after{content:"SOLD OUT";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:#151413;color:#fbf7ef;font:900 clamp(30px,7vw,64px)/1 Kanit,sans-serif;padding:10px 24px 16px;border-radius:14px;border:4px solid #fbf7ef;box-shadow:0 12px 28px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}
+.step.off button[data-d="1"]{opacity:.3}
 .incart{font-weight:600;font-size:15px;min-height:1.6em}
 @media(max-width:760px){.drop{grid-template-columns:1fr;min-height:0}.drop:nth-of-type(even) .holder{order:0}.copy{justify-self:center;width:100%}}
 /* order */
@@ -179,7 +183,7 @@ footer .logo{display:inline-block}
       <h3>ตะกร้า</h3>
       <div id="rows"></div>
       <div class="setbox">
-        <div><b>เซ็ตแมวอยู่นี่ ครบ 5 ลาย 99฿</b><small>แยกซื้อ 125฿ เซ็ตนี้ถูกกว่า 26฿</small>
+        <div><b>เซ็ตแมวอยู่นี่ ครบ 5 ลาย 99฿</b><small id="setNote">แยกซื้อ 125฿ เซ็ตนี้ถูกกว่า 26฿</small>
           <button class="swap" type="button" id="swap">เปลี่ยน 5 ลายที่หยิบไว้เป็นเซ็ต ประหยัด 26฿</button></div>
         <div class="step" data-id="set"><button type="button" data-d="-1" aria-label="ลดเซ็ต">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่มเซ็ต">+</button></div>
       </div>
@@ -251,6 +255,9 @@ let PP='0812345678',stock=null,slipFile=null;
 const DEMO=!!window.SIHLUD_DEMO;
 let pre={open:true,closeAt:'2027-01-20T16:59:00.000Z',shipDate:'2027-01-30'};
 const isClosed=()=>!pre.open||(!!pre.closeAt&&Date.now()>Date.parse(pre.closeAt));
+let accepting=true,lim={maxSets:5,maxPerDesign:10};
+const allSold=()=>!!stock&&P.every(p=>!stock[p.id]);
+function blocked(){return isClosed()?'ปิดรับพรีออเดอร์แล้ว':!accepting?'ร้านปิดรับออเดอร์ชั่วคราว ลองใหม่อีกทีนะ':allSold()?'SOLD OUT หมดทุกลายแล้ว ขอบคุณที่สนใจนะ':''}
 const thDate=v=>v?new Date(v.length===10?v+'T00:00:00+07:00':v).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}):'';
 const $=s=>document.querySelector(s);
 const stk=(p,big)=>`<div class="stk${p.sq?' sq':''}"><img src="img/${p.id}.jpg" alt="${big?p.alt:''}" ${big?'':'aria-hidden="true"'} loading="${big?'lazy':'eager'}"></div>`;
@@ -272,7 +279,7 @@ $('#drops').innerHTML=P.map((p,i)=>`<section class="drop" id="d-${p.id}" style="
  <div class="incart" data-for="${p.id}"></div></div></section>`).join('');
 
 /* cart */
-let cart={};try{cart=JSON.parse(localStorage.getItem('slc')||'{}')}catch(e){}
+let cart={};try{const raw=JSON.parse(localStorage.getItem('slc')||'{}');for(const k of ['set',...P.map(p=>p.id)]){const n=Math.floor(Number(raw&&raw[k]));if(n>0)cart[k]=Math.min(99,n)}}catch(e){}
 const q=id=>cart[id]||0;
 function totals(){const singles=P.reduce((s,p)=>s+q(p.id),0);const sub=singles*SINGLE+q('set')*SET;const ship=sub===0||sub>=FREE?0:SHIP;return{singles,sub,ship,total:sub+ship,count:singles+q('set')*5}}
 let tId;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tId);tId=setTimeout(()=>t.classList.remove('on'),1600)}
@@ -290,25 +297,37 @@ function render(){
  $('#shipBar').style.width=Math.min(100,T.sub/FREE*100)+'%';
  $('#swap').classList.toggle('on',P.every(p=>q(p.id)>=1));
  $('#pill').textContent=T.count?`ตะกร้า ${T.count} ใบ ${baht(T.total)}`:'ตะกร้าว่าง';
- $('#toPay').disabled=!T.sub||isClosed();
+ $('#toPay').disabled=!T.sub||!!blocked();
+ P.forEach(p=>{const out=!!stock&&!stock[p.id];$('#d-'+p.id).classList.toggle('soldout',out);document.querySelector(`.step[data-id="${p.id}"]`).classList.toggle('off',out)});
+ const setOut=!!stock&&P.some(p=>!stock[p.id]);document.querySelector('.step[data-id="set"]').classList.toggle('off',setOut);
+ $('#setNote').textContent=setOut?'เซ็ตหมดแล้ว เพราะบางลายหมด ยังเลือกลายเดี่ยวที่เหลือได้':'แยกซื้อ 125฿ เซ็ตนี้ถูกกว่า 26฿';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.step button');if(!b)return;const id=b.parentElement.dataset.id,d=+b.dataset.d;if(d>0&&!fits(id))return;setQ(id,q(id)+d);if(d>0)toast(id==='set'?'หยิบเซ็ตแมวอยู่นี่แล้ว':`หยิบ ${P.find(p=>p.id===id).name} แล้ว`)});
-$('#swap').onclick=()=>{P.forEach(p=>cart[p.id]--);setQ('set',q('set')+1);toast('เปลี่ยนเป็นเซ็ตแล้ว ประหยัด 26฿')};
+$('#swap').onclick=()=>{if(q('set')+1>lim.maxSets){toast(`สั่งได้ไม่เกิน ${lim.maxSets} เซ็ตต่อออเดอร์`);return}P.forEach(p=>cart[p.id]--);setQ('set',q('set')+1);toast('เปลี่ยนเป็นเซ็ตแล้ว ประหยัด 26฿')};
 $('#heroSet').onclick=()=>{if(!fits('set'))return;setQ('set',q('set')+1);toast('หยิบเซ็ตแมวอยู่นี่แล้ว');$('#order').scrollIntoView()};
 $('#pill').onclick=()=>$('#order').scrollIntoView();
 
 /* stock + live config */
-function fits(id){if(isClosed()){toast('ปิดรับพรีออเดอร์แล้ว');return false}if(!stock)return true;const ids=id==='set'?P.map(p=>p.id):[id];
+function fits(id){const b=blocked();if(b){toast(b);return false}
+ if(id==='set'&&q('set')+1>lim.maxSets){toast(`สั่งได้ไม่เกิน ${lim.maxSets} เซ็ตต่อออเดอร์`);return false}
+ if(id!=='set'&&q(id)+1>lim.maxPerDesign){toast(`ลายเดี่ยวสั่งได้ไม่เกินลายละ ${lim.maxPerDesign} ใบต่อออเดอร์`);return false}
+ if(!stock)return true;const ids=id==='set'?P.map(p=>p.id):[id];
  for(const k of ids){const left=stock[k]-q(k)-q('set');if(left<1){const name=P.find(p=>p.id===k).name;toast(stock[k]?`${name} เหลือแค่ ${stock[k]} ใบ`:`${name} หมดแล้ว`);return false}}return true}
 function ppFmt(){let d=PP.replace(/\D/g,'');if(d.length===9)d='0'+d;return d.length===10?d.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'):d.length===13?d.replace(/(\d)(\d{4})(\d{5})(\d{2})(\d)/,'$1-$2-$3-$4-$5'):d}
-function applyPre(){const sets=stock?Math.min(...P.map(p=>stock[p.id])):null,ship=thDate(pre.shipDate),close=thDate(pre.closeAt),shut=isClosed();
- const t=shut?'ปิดรับพรีออเดอร์แล้ว / ขอบคุณทุกคนที่สั่งนะ / ':sets===0?'SOLD OUT / เซ็ตครบหมดแล้ว เหลือบางลาย / ':`PRE-ORDER / เริ่มส่ง ${ship} / ${sets!=null?`เซ็ตครบเหลืออีก ${sets} ชุด`:'ลายละ 50 แผ่นเท่านั้น'} / ปิดรับ ${close} / `;
+function applyPre(){const sets=stock?Math.min(...P.map(p=>stock[p.id])):null,ship=thDate(pre.shipDate),close=thDate(pre.closeAt),shut=isClosed(),sold=allSold(),paused=!accepting;
+ const t=shut?'ปิดรับพรีออเดอร์แล้ว / ขอบคุณทุกคนที่สั่งนะ / ':sold?'SOLD OUT ทั้งหมด / ขอบคุณทุกคนที่สั่งนะ / ':paused?'ปิดรับออเดอร์ชั่วคราว / กลับมาเร็วๆ นี้ / ':sets===0?`PRE-ORDER / เซ็ตครบหมดแล้ว เหลือลายเดี่ยวบางลาย / ปิดรับ ${close} / `:`PRE-ORDER / เริ่มส่ง ${ship} / ${sets!=null?`เซ็ตครบเหลืออีก ${sets} ชุด`:'ลายละ 50 แผ่นเท่านั้น'} / ปิดรับ ${close} / `;
  $('#tapeTxt').textContent=t.repeat(6);
- $('#preLine').textContent=shut?'ปิดรับพรีออเดอร์แล้ว ขอบคุณทุกคนที่สั่งนะ':`พรีออเดอร์ถึง ${close} เริ่มส่ง ${ship}`;
- $('#orderSub').textContent=(shut?'ปิดรับพรีออเดอร์แล้ว':`พรีออเดอร์ เริ่มส่ง ${ship}`)+' ค่าส่งเหมา 30฿ ทั่วประเทศ ซื้อครบ 199฿ ส่งฟรี';
+ $('#preLine').textContent=shut?'ปิดรับพรีออเดอร์แล้ว ขอบคุณทุกคนที่สั่งนะ':sold?'SOLD OUT หมดทุกลายแล้ว ขอบคุณทุกคนที่สั่งนะ':paused?'ปิดรับออเดอร์ชั่วคราว กลับมาเช็กใหม่อีกทีนะ':`พรีออเดอร์ถึง ${close} เริ่มส่ง ${ship}`;
+ $('#orderSub').textContent=(shut?'ปิดรับพรีออเดอร์แล้ว':sold?'SOLD OUT หมดทุกลายแล้ว':paused?'ปิดรับออเดอร์ชั่วคราว':`พรีออเดอร์ เริ่มส่ง ${ship}`)+' ค่าส่งเหมา 30฿ ทั่วประเทศ ซื้อครบ 199฿ ส่งฟรี';
  $('#oship').textContent=ship}
 $('#demoNote').classList.toggle('hidden',!DEMO||!!API);
-if(API)fetch(API).then(r=>r.json()).then(d=>{if(!d.ok)return;stock=d.stock;if(d.promptpay){PP=String(d.promptpay).replace(/\D/g,'');if(PP.length===9)PP='0'+PP}if(d.preorder)pre=d.preorder;applyPre();render()}).catch(()=>{});
+function clampCart(){let changed=false;const cap=(k,m)=>{m=Math.max(0,m);if(q(k)>m){if(m)cart[k]=m;else delete cart[k];changed=true}};
+ cap('set',lim.maxSets);P.forEach(p=>cap(p.id,lim.maxPerDesign));
+ if(stock){cap('set',Math.min(...P.map(p=>stock[p.id])));P.forEach(p=>cap(p.id,stock[p.id]-q('set')))}
+ if(changed){try{localStorage.setItem('slc',JSON.stringify(cart))}catch(e){}}return changed}
+async function loadLive(){const d=await fetch(API).then(r=>r.json());if(!d.ok)return;stock=d.stock;accepting=d.accepting!==false;if(d.limits)lim=d.limits;
+ if(d.promptpay){PP=String(d.promptpay).replace(/\D/g,'');if(PP.length===9)PP='0'+PP}if(d.preorder)pre=d.preorder;applyPre();const changed=clampCart();render();return changed}
+if(API)loadLive().then(ch=>{if(ch)toast('ตะกร้าถูกปรับตามสต็อกล่าสุดแล้ว')}).catch(()=>{});
 
 /* scroll-driven sticker slap */
 const drops=[...document.querySelectorAll('.drop')];
@@ -321,9 +340,9 @@ if(!still){addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick
 const f=$('#f');let order=null;
 try{const s=JSON.parse(localStorage.getItem('slf')||'{}');for(const k in s)if(f.elements[k])f.elements[k].value=s[k]}catch(e){}
 f.oninput=()=>{try{localStorage.setItem('slf',JSON.stringify(Object.fromEntries(new FormData(f))))}catch(e){}};
-f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));for(const k in v)v[k]=v[k].trim();
- const T=totals();let m='';
- if(isClosed())m='ปิดรับพรีออเดอร์แล้ว';
+f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));for(const k in v)v[k]=v[k].trim();
+ let T=totals();let m='';
+ if(blocked())m=blocked();
  else if(!API&&!DEMO)m='ระบบรับออเดอร์ยังไม่เปิด กลับมาใหม่เร็วๆ นี้นะ';
  else if(!T.sub)m='ตะกร้ายังว่าง เลือกลายก่อนนะ';
  else if(!v.name)m='ใส่ชื่อผู้รับด้วย';
@@ -331,6 +350,12 @@ f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));fo
  else if(v.addr.length<10)m='ที่อยู่สั้นไป ใส่บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัดด้วย';
  else if(!/^\d{5}$/.test(v.zip))m='รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก';
  $('#ferr').textContent=m;if(m)return;
+ if(API){const btn=$('#toPay');btn.disabled=true;btn.textContent='กำลังเช็กสต็อก…';let changed=false;
+  try{changed=await loadLive()}catch(err){}
+  btn.textContent='ไปหน้าจ่ายเงิน';render();
+  if(blocked()){$('#ferr').textContent=blocked();return}
+  if(changed){$('#ferr').textContent='สต็อกเพิ่งเปลี่ยน ตะกร้าถูกปรับแล้ว ตรวจรายการอีกครั้งแล้วกดใหม่นะ';return}
+  T=totals();if(!T.sub){$('#ferr').textContent='ลายที่เลือกหมดแล้ว เลือกลายอื่นได้เลย';return}}
  order={...v,total:T.total};
  $('#payAmt').textContent=baht(T.total);
  try{const qr=qrcode(0,'M');qr.addData(promptpay(PP,T.total));qr.make();$('#qr').innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(err){$('#qr').textContent='สร้าง QR ไม่ได้ โอนเข้าพร้อมเพย์ '+ppFmt()+' ตามยอดนี้ได้เลย'}
@@ -342,7 +367,7 @@ $('#back').onclick=()=>show('#stepForm');
 $('#slip').onchange=e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){$('#perr').textContent='สลิปต้องเป็นไฟล์รูปภาพ';return}
  slipFile=file;$('#perr').textContent='';const img=$('#slipImg');img.src=URL.createObjectURL(file);img.classList.remove('hidden');$('#slipTxt').textContent='แนบสลิปแล้ว แตะเพื่อเปลี่ยน';$('#send').disabled=false};
 function done(id,total){$('#oid').textContent=id;$('#oamt').textContent=baht(total);$('#oname').textContent=order.name;$('#oaddr').textContent=order.addr+' '+order.zip;$('#ocontact').textContent=order.contact||('เบอร์ '+order.phone);
- cart={};try{localStorage.removeItem('slc')}catch(e){}render();show('#stepDone')}
+ cart={};try{localStorage.removeItem('slc');localStorage.removeItem('slf')}catch(e){}f.reset();render();show('#stepDone')}
 async function shrink(file){try{const bmp=await createImageBitmap(file);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
  catch(e){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}}
 $('#send').onclick=async()=>{
@@ -351,7 +376,8 @@ $('#send').onclick=async()=>{
  try{const items={...cart};const {total,website,...customer}=order;
   const r=await fetch(API,{method:'POST',body:JSON.stringify({items,customer,website,slip:{data:await shrink(slipFile)}})}).then(r=>r.json());
   if(r.ok){done(r.id,r.total);return}
-  if(r.error==='out_of_stock'){stock=r.stock;applyPre();render()}
+  if(r.error==='out_of_stock'){stock=r.stock;applyPre();clampCart();render()}
+  if(r.error==='paused'){accepting=false;applyPre();render()}
   if(r.error==='closed'){pre.open=false;applyPre();render()}
   $('#perr').textContent=r.message||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง';
  }catch(e){$('#perr').textContent='ส่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วกดส่งอีกครั้ง'}

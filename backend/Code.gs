@@ -23,7 +23,7 @@ const HEAD = ['เลขออเดอร์', 'เวลา', 'สถานะ
   'รหัสไปรษณีย์', 'ฝากบอกร้าน', 'รายการ', 'ค่าสติ๊กเกอร์', 'ค่าส่ง', 'ยอดรวม', 'สลิป', 'items_json', 'คืนสต็อกแล้ว'];
 const COL = Object.fromEntries(HEAD.map((h, i) => [h, i + 1]));
 const MAX_QTY = 99;
-const MAX_SLIP_BYTES = 6 * 1024 * 1024;
+const MAX_SLIP_BYTES = 1.5 * 1024 * 1024; // หน้าเว็บย่อรูปเหลือราว 200KB อยู่แล้ว
 const TZ = 'Asia/Bangkok';
 const DEFAULT_STOCK = 50;
 const CONFIG_DEFAULTS = [
@@ -31,6 +31,11 @@ const CONFIG_DEFAULTS = [
   ['notify_email', ''],
   ['preorder_close', '2027-01-20 23:59'], // ปีค.ศ. เวลาไทย หลังจากนี้เว็บไม่รับออเดอร์
   ['ship_date', '2027-01-30'],           // ปีค.ศ. วันเริ่มจัดส่ง แสดงบนเว็บและในอีเมล
+  ['accepting', 'yes'],                  // no = ปิดรับออเดอร์ชั่วคราว (เช่น ตอนโดนยิงออเดอร์ปลอม)
+  ['max_sets_per_order', '5'],           // เซ็ตต่อออเดอร์
+  ['max_per_design', '10'],              // ลายเดี่ยวต่อออเดอร์ ต่อลาย
+  ['max_pending_per_phone', '2'],        // ออเดอร์ "รอตรวจสลิป" ที่เบอร์เดียวกันค้างได้
+  ['max_orders_per_day', '60'],          // ออเดอร์ทั้งร้านต่อวัน
 ];
 
 /* ---------- ติดตั้งครั้งแรก ---------- */
@@ -70,7 +75,8 @@ function setup() {
 /* ---------- หน้าเว็บถามราคา/สต็อก/พร้อมเพย์ ---------- */
 function doGet() {
   const cfg = readConfig();
-  return json({ ok: true, promptpay: normalizePromptPay(cfg.promptpay), stock: readStock().left, price: PRICE, preorder: preorder(cfg) });
+  return json({ ok: true, promptpay: normalizePromptPay(cfg.promptpay), stock: readStock().left, price: PRICE,
+    preorder: preorder(cfg), accepting: isAccepting(cfg), limits: limitsOf(cfg) });
 }
 
 /* ---------- รับออเดอร์ ---------- */
@@ -78,9 +84,15 @@ function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (body.website) return json({ ok: true, id: 'SL-000000-0000', total: 0 }); // กับดักบอท
-    if (!preorder(readConfig()).open) throw fail('closed', 'ปิดรับพรีออเดอร์แล้ว ขอบคุณที่สนใจนะ');
+    const cfg = readConfig();
+    if (!preorder(cfg).open) throw fail('closed', 'ปิดรับพรีออเดอร์แล้ว ขอบคุณที่สนใจนะ');
+    if (!isAccepting(cfg)) throw fail('paused', 'ร้านปิดรับออเดอร์ชั่วคราว ลองใหม่อีกทีนะ');
+    const lim = limitsOf(cfg);
 
     const items = cleanItems(body.items);
+    if (items.set > lim.maxSets) throw fail('too_many', `สั่งได้ไม่เกิน ${lim.maxSets} เซ็ตต่อออเดอร์`);
+    const over = DESIGNS.filter(d => items[d.id] > lim.maxPerDesign);
+    if (over.length) throw fail('too_many', `ลายเดี่ยวสั่งได้ไม่เกินลายละ ${lim.maxPerDesign} ใบต่อออเดอร์`);
     const t = totals(items);
     if (!t.sub) throw fail('empty_cart', 'ตะกร้ายังว่าง เลือกลายก่อนนะ');
     const c = cleanCustomer(body.customer || {});
@@ -90,6 +102,11 @@ function doPost(e) {
     lock.waitLock(20000);
     let id;
     try {
+      const recent = recentOrders();
+      if (recent.today >= lim.maxPerDay) throw fail('daily_cap', 'วันนี้รับออเดอร์ครบแล้ว พรุ่งนี้มาใหม่นะ');
+      if ((recent.pendingByPhone[c.phone] || 0) >= lim.maxPendingPerPhone) {
+        throw fail('too_many_pending', 'เบอร์นี้มีออเดอร์รอตรวจสลิปอยู่แล้ว รอร้านเช็กก่อน หรือทักร้านได้เลย');
+      }
       const st = readStock();
       const need = needOf(items);
       const short = DESIGNS.filter(d => need[d.id] > st.left[d.id]);
@@ -187,11 +204,55 @@ function cleanCustomer(c) {
 function safe(v) { return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
 
 function cleanSlip(slip) {
-  const m = /^data:(image\/(jpeg|png|webp|heic|heif));base64,([A-Za-z0-9+/=]+)$/.exec((slip && slip.data) || '');
+  const data = (slip && slip.data) || '';
+  if (data.length > MAX_SLIP_BYTES * 1.4) throw fail('bad_slip', 'รูปสลิปใหญ่เกินไป ลองแคปหน้าจอแล้วแนบใหม่');
+  const m = /^data:(image\/(jpeg|png|webp|heic|heif));base64,([A-Za-z0-9+/=]+)$/.exec(data);
   if (!m) throw fail('bad_slip', 'แนบสลิปเป็นไฟล์รูปภาพด้วยนะ');
   const bytes = Utilities.base64Decode(m[3]);
   if (bytes.length > MAX_SLIP_BYTES) throw fail('bad_slip', 'รูปสลิปใหญ่เกินไป ลองแคปหน้าจอแล้วแนบใหม่');
-  return { mime: m[1], ext: m[2] === 'jpeg' ? 'jpg' : m[2], bytes };
+  const kind = imageKind(bytes);
+  if (!kind) throw fail('bad_slip', 'ไฟล์นี้ไม่ใช่รูปภาพ แนบรูปสลิปใหม่อีกทีนะ');
+  const mime = kind === 'jpg' ? 'image/jpeg' : 'image/' + kind;
+  return { mime, ext: kind, bytes };
+}
+// ดูจากเนื้อไฟล์จริง ไม่เชื่อชนิดไฟล์ที่ฝั่งส่งบอกมา
+function imageKind(bytes) {
+  const b = i => (bytes[i] || 0) & 0xFF;
+  const ascii = (from, len) => String.fromCharCode.apply(null, Array.from({ length: len }, (_, i) => b(from + i)));
+  if (b(0) === 0xFF && b(1) === 0xD8 && b(2) === 0xFF) return 'jpg';
+  if (b(0) === 0x89 && ascii(1, 3) === 'PNG') return 'png';
+  if (ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') return 'webp';
+  if (ascii(4, 4) === 'ftyp' && /^(heic|heix|hevc|mif1|msf1)$/.test(ascii(8, 4))) return 'heic';
+  return null;
+}
+
+/* ---------- จำกัดออเดอร์ ---------- */
+function isAccepting(cfg) { return !/^(no|false|0|ปิด)$/i.test(String(cfg.accepting == null ? 'yes' : cfg.accepting).trim()); }
+function limitsOf(cfg) {
+  const n = (v, d) => { const x = parseInt(v, 10); return isFinite(x) && x >= 0 ? x : d; };
+  return {
+    maxSets: n(cfg.max_sets_per_order, 5),
+    maxPerDesign: n(cfg.max_per_design, 10),
+    maxPendingPerPhone: n(cfg.max_pending_per_phone, 2),
+    maxPerDay: n(cfg.max_orders_per_day, 60),
+  };
+}
+// ออเดอร์วันนี้ (นับจากเลขออเดอร์ SL-yyMMdd-) และออเดอร์ที่ยังรอตรวจสลิปแยกตามเบอร์
+function recentOrders() {
+  const sh = sheet('Orders');
+  const n = sh.getLastRow() - 1;
+  const out = { today: 0, pendingByPhone: {} };
+  if (n < 1) return out;
+  const prefix = 'SL-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd') + '-';
+  sh.getRange(2, 1, n, COL['เบอร์']).getValues().forEach(r => {
+    if (String(r[0]).indexOf(prefix) === 0) out.today++;
+    if (r[COL['สถานะ'] - 1] === STATUS[0]) {
+      const p = String(r[COL['เบอร์'] - 1]).replace(/\D/g, '');
+      const phone = p.length === 9 ? '0' + p : p;
+      out.pendingByPhone[phone] = (out.pendingByPhone[phone] || 0) + 1;
+    }
+  });
+  return out;
 }
 
 /* ---------- ตัวช่วย ---------- */
@@ -288,6 +349,8 @@ function checkSetup() {
     stock: stock,
     slipFolder: folder.name,
     promptpay: normalizePromptPay(cfg.promptpay),
+    accepting: isAccepting(cfg),
+    limits: limitsOf(cfg),
     notifyEmail: String(cfg.notify_email || ''),
     preorder: preorder(cfg),
   };

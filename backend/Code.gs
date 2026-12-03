@@ -25,7 +25,7 @@ const COL = Object.fromEntries(HEAD.map((h, i) => [h, i + 1]));
 const MAX_QTY = 99;
 const MAX_SLIP_BYTES = 1.5 * 1024 * 1024; // หน้าเว็บย่อรูปเหลือราว 200KB อยู่แล้ว
 const TZ = 'Asia/Bangkok';
-const DEFAULT_STOCK = 50;
+const DEFAULT_STOCK = 69;
 const CONFIG_DEFAULTS = [
   ['promptpay', '0812345678'],
   ['notify_email', ''],

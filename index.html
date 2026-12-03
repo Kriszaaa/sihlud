@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ซิหลูด สติ๊กเกอร์</title>
-<meta name="description" content="สติ๊กเกอร์น้ำตาคลอ 5 ลาย กันน้ำ เคลือบเงา กระดาษมุกขาวนวล แผ่นละ 25฿ เซ็ตละ 99฿ พรีออเดอร์ ลายละ 50 แผ่น">
+<meta name="description" content="สติ๊กเกอร์น้ำตาคลอ 5 ลาย กันน้ำ เคลือบเงา กระดาษมุกขาวนวล แผ่นละ 25฿ เซ็ตละ 99฿ พรีออเดอร์ ลายละ 69 แผ่น">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kriszaaa.github.io/sihlud/">
 <meta property="og:title" content="ซิหลูด The silhouette collection">
-<meta property="og:description" content="สติ๊กเกอร์น้ำตาคลอ 5 ลาย แผ่นละ 25฿ เซ็ตละ 99฿ พรีออเดอร์ ลายละ 50 แผ่น">
+<meta property="og:description" content="สติ๊กเกอร์น้ำตาคลอ 5 ลาย แผ่นละ 25฿ เซ็ตละ 99฿ พรีออเดอร์ ลายละ 69 แผ่น">
 <meta property="og:image" content="https://kriszaaa.github.io/sihlud/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -168,7 +168,7 @@ footer .logo{display:inline-block}
       </div>
     </div>
     <ul class="chips" aria-label="สเปคสติ๊กเกอร์">
-      <li>กันน้ำ</li><li>เคลือบเงา</li><li>กระดาษมุกขาวนวล ไม่ใช่สีรุ้ง</li><li>ไดคัท 50% แกะง่าย</li><li>ขนาด 5 ซม.</li><li id="preChip">พรีออเดอร์ ลายละ 50 แผ่น</li>
+      <li>กันน้ำ</li><li>เคลือบเงา</li><li>กระดาษมุกขาวนวล ไม่ใช่สีรุ้ง</li><li>ไดคัท 50% แกะง่าย</li><li>ขนาด 5 ซม.</li><li id="preChip">พรีออเดอร์ ลายละ 69 แผ่น</li>
     </ul>
   </div>
 </header>
@@ -317,7 +317,7 @@ function fits(id){const b=blocked();if(b){toast(b);return false}
  for(const k of ids){const left=stock[k]-q(k)-q('set');if(left<1){const name=P.find(p=>p.id===k).name;toast(stock[k]?`${name} เหลือแค่ ${stock[k]} ใบ`:`${name} หมดแล้ว`);return false}}return true}
 function ppFmt(){let d=PP.replace(/\D/g,'');if(d.length===9)d='0'+d;return d.length===10?d.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'):d.length===13?d.replace(/(\d)(\d{4})(\d{5})(\d{2})(\d)/,'$1-$2-$3-$4-$5'):d}
 function applyPre(){const sets=stock?Math.min(...P.map(p=>stock[p.id])):null,ship=thDate(pre.shipDate),close=thDate(pre.closeAt),shut=isClosed(),sold=allSold(),paused=!accepting;
- const t=shut?'ปิดรับพรีออเดอร์แล้ว / ขอบคุณทุกคนที่สั่งนะ / ':sold?'SOLD OUT ทั้งหมด / ขอบคุณทุกคนที่สั่งนะ / ':paused?'ปิดรับออเดอร์ชั่วคราว / กลับมาเร็วๆ นี้ / ':sets===0?`PRE-ORDER / เซ็ตครบหมดแล้ว เหลือลายเดี่ยวบางลาย / ปิดรับ ${close} / `:`PRE-ORDER / เริ่มส่ง ${ship} / ${sets!=null?`เซ็ตครบเหลืออีก ${sets} ชุด`:'ลายละ 50 แผ่นเท่านั้น'} / ปิดรับ ${close} / `;
+ const t=shut?'ปิดรับพรีออเดอร์แล้ว / ขอบคุณทุกคนที่สั่งนะ / ':sold?'SOLD OUT ทั้งหมด / ขอบคุณทุกคนที่สั่งนะ / ':paused?'ปิดรับออเดอร์ชั่วคราว / กลับมาเร็วๆ นี้ / ':sets===0?`PRE-ORDER / เซ็ตครบหมดแล้ว เหลือลายเดี่ยวบางลาย / ปิดรับ ${close} / `:`PRE-ORDER / เริ่มส่ง ${ship} / ${sets!=null?`เซ็ตครบเหลืออีก ${sets} ชุด`:'ลายละ 69 แผ่นเท่านั้น'} / ปิดรับ ${close} / `;
  $('#tapeTxt').textContent=t.repeat(6);
  $('#preLine').textContent=shut?'ปิดรับพรีออเดอร์แล้ว ขอบคุณทุกคนที่สั่งนะ':sold?'SOLD OUT หมดทุกลายแล้ว ขอบคุณทุกคนที่สั่งนะ':paused?'ปิดรับออเดอร์ชั่วคราว กลับมาเช็กใหม่อีกทีนะ':`พรีออเดอร์ถึง ${close} เริ่มส่ง ${ship}`;
  $('#orderSub').textContent=(shut?'ปิดรับพรีออเดอร์แล้ว':sold?'SOLD OUT หมดทุกลายแล้ว':paused?'ปิดรับออเดอร์ชั่วคราว':`พรีออเดอร์ เริ่มส่ง ${ship}`)+' ค่าส่งเหมา 30฿ ทั่วประเทศ ซื้อครบ 199฿ ส่งฟรี';

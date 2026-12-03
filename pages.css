@@ -1,0 +1,53 @@
+/* หน้าสินค้าและไกด์ของขวัญ ใช้ภาษาภาพเดียวกับหน้าหลัก */
+:root{color-scheme:light dark;--wall:light-dark(#d8d5cf,#22211f);--ink:light-dark(#151413,#f3f0ea);--paper:light-dark(#f6f3ed,#1b1a19);--line:light-dark(rgba(0,0,0,.16),rgba(255,255,255,.18));--muted:light-dark(#57534d,#b9b3aa);--tape:#f39a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.65 Anuphan,system-ui,sans-serif}
+h1,h2{font-family:Kanit,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--wall) 90%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.logo{font:900 26px/1 Kanit,sans-serif;text-decoration:none;transform:rotate(-3deg);background:var(--ink);color:var(--wall);padding:4px 10px 6px;border-radius:6px;display:inline-block}
+nav .links{display:flex;gap:18px;margin-inline-start:auto;font-weight:600}
+nav .links a{text-decoration:none;padding:10px 2px}
+.pd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,72px) max(5vw,16px);align-items:start}
+.pics{background:var(--c);border:2px solid var(--ink);border-radius:20px;padding:clamp(24px,5vw,56px);display:grid;place-items:center;position:sticky;top:84px}
+.pics img{width:100%;max-width:520px;aspect-ratio:1;object-fit:contain;background:#fbf7ef;border-radius:50%;padding:5%;mix-blend-mode:normal;box-shadow:0 30px 50px -26px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.pics.sq img{border-radius:7%}
+.pics.set{grid-template-columns:repeat(3,1fr);gap:12px}
+.pics.set img{transform:none}
+.pics.set img:nth-child(5){border-radius:7%}
+.kicker{margin:0 0 6px;color:var(--muted);font-weight:600}
+.info h1{font-size:clamp(44px,7vw,80px);font-weight:900}
+.quote{font:800 clamp(22px,3vw,30px)/1.3 Kanit,sans-serif;margin:14px 0}
+.info h2{font-size:24px;font-weight:800;margin:28px 0 8px}
+.info ul{margin:0;padding-inline-start:22px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:28px 0;padding:18px 0;border-block:2px solid var(--ink)}
+dt{font-weight:600}dd{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:14px;border:2px solid var(--ink);font:800 19px/1 Kanit,sans-serif;background:var(--ink);color:var(--wall);text-decoration:none;box-shadow:4px 4px 0 var(--tape)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tape)}
+.more{margin-top:24px;color:var(--muted)}
+.more a{margin-inline-end:12px}
+.guide{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.guide h1{font-size:clamp(40px,6.5vw,76px);font-weight:900;max-width:16ch}
+.lead{max-width:62ch;font-size:19px;margin:16px 0 20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600}
+.occ{padding:40px 0 16px;border-top:2px solid var(--ink);margin-top:36px}
+.occ h2{font-size:clamp(28px,4vw,44px);font-weight:900}
+.occ>p{max-width:62ch;color:var(--muted);margin:10px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--paper);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.card .ph{display:block;background:var(--c);padding:18px}
+.card .ph img{display:block;aspect-ratio:1;object-fit:contain;width:100%;background:#fbf7ef;border-radius:50%;padding:6%}
+.card .ph.sq img{border-radius:7%}
+.nw{white-space:nowrap}
+.card>span:last-child{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.card b{font:800 20px/1.2 Kanit,sans-serif}.card small{color:var(--muted);font-size:15px}.card i{font-style:normal;font-weight:600}
+.card:hover{box-shadow:5px 5px 0 var(--ink)}
+.faq{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:2px solid var(--ink)}
+.faq h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--muted)}
+footer{padding:36px max(5vw,16px);border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+@media(max-width:820px){.pd{grid-template-columns:1fr}.pics{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -59,7 +59,7 @@ function setup() {
   CONFIG_DEFAULTS.forEach(([k, v]) => {
     if (k in have) return;
     if (k === 'notify_email') v = Session.getEffectiveUser().getEmail();
-    config.appendRow([k, v]);
+    config.appendRow([k, "'" + v]); // ' นำหน้า = เก็บเป็นข้อความ ชีตจะได้ไม่ตัดเลข 0 หน้าเบอร์
   });
 
   ensureSlipFolder();
@@ -70,7 +70,7 @@ function setup() {
 /* ---------- หน้าเว็บถามราคา/สต็อก/พร้อมเพย์ ---------- */
 function doGet() {
   const cfg = readConfig();
-  return json({ ok: true, promptpay: String(cfg.promptpay || ''), stock: readStock().left, price: PRICE, preorder: preorder(cfg) });
+  return json({ ok: true, promptpay: normalizePromptPay(cfg.promptpay), stock: readStock().left, price: PRICE, preorder: preorder(cfg) });
 }
 
 /* ---------- รับออเดอร์ ---------- */
@@ -207,7 +207,7 @@ function readConfig() {
   const sh = sheet('Config');
   const o = {};
   sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 2).getValues()
-    .forEach(r => { if (r[0]) o[String(r[0]).trim()] = typeof r[1] === 'string' ? r[1].trim() : r[1]; });
+    .forEach(r => { if (r[0]) o[String(r[0]).trim()] = typeof r[1] === 'string' ? r[1].trim().replace(/^'/, '') : r[1]; });
   return o;
 }
 // รับได้ทั้งข้อความ "2027-01-20 23:59" / "2027-01-30" (เวลาไทย) และค่าวันที่ที่ชีตแปลงให้เอง
@@ -268,6 +268,11 @@ function sheet(name) {
   if (!sh) throw new Error('ไม่เจอชีต ' + name + ' — รัน setup() ก่อน');
   return sh;
 }
+// ชีตชอบแปลง 0812345678 เป็นตัวเลขแล้วตัด 0 หน้าทิ้ง: เติมคืนให้ (เบอร์มือถือ 10 หลัก / เลขบัตร 13 หลัก)
+function normalizePromptPay(v) {
+  const d = String(v == null ? '' : v).replace(/\D/g, '');
+  return d.length === 9 ? '0' + d : d;
+}
 function fail(code, message) { const e = new Error(message); e.code = code; return e; }
 function json(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -282,7 +287,7 @@ function checkSetup() {
     orders: sheet('Orders').getLastRow() - 1,
     stock: stock,
     slipFolder: folder.name,
-    promptpay: String(cfg.promptpay || ''),
+    promptpay: normalizePromptPay(cfg.promptpay),
     notifyEmail: String(cfg.notify_email || ''),
     preorder: preorder(cfg),
   };

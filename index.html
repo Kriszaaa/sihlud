@@ -274,7 +274,7 @@ $('#drops').innerHTML=P.map((p,i)=>`<section class="drop" id="d-${p.id}" style="
  <div class="bgw" aria-hidden="true">${p.name} ${p.name}</div>
  <div class="holder">${stk(p,1)}</div>
  <div class="copy"><p class="kicker">${i?`ลาย ${i+1} จาก 5`:"ลาย 1 จาก 5"}</p><h2 id="h-${p.id}">${p.name}</h2><p class="line">${p.line}</p>
- <ul class="spec"><li>ไดคัท${p.sq?'สี่เหลี่ยม 5×5 ซม.':'วงกลม 5 ซม.'}</li><li>กันน้ำ</li><li>เคลือบเงา</li><li>มุกขาวนวล</li></ul>
+ <ul class="spec"><li>ไดคัท${p.sq?'สี่เหลี่ยม 5×5 ซม.':'วงกลม 5 ซม.'}</li><li>กันน้ำ</li><li>เคลือบเงา</li><li>มุกขาวนวล</li><li class="capNote">สั่งได้ลายละไม่เกิน 10 ใบ</li></ul>
  <div class="buy"><span class="price">25฿</span><div class="step" data-id="${p.id}"><button type="button" data-d="-1" aria-label="ลด ${p.name}">−</button><output>0</output><button type="button" data-d="1" aria-label="เพิ่ม ${p.name}">+</button></div></div>
  <div class="incart" data-for="${p.id}"></div></div></section>`).join('');
 
@@ -286,7 +286,7 @@ let tId;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('o
 function setQ(id,n){cart[id]=Math.max(0,Math.min(99,n));try{localStorage.setItem('slc',JSON.stringify(cart))}catch(e){}render()}
 function render(){
  document.querySelectorAll('.step').forEach(s=>s.querySelector('output').textContent=q(s.dataset.id));
- document.querySelectorAll('.incart').forEach(d=>{const id=d.dataset.for,n=q(id),left=stock?stock[id]:null;d.textContent=[n?`อยู่ในตะกร้า ${n} ใบ`:'',left===0?'หมดแล้ว':left!=null&&left<=20?`เหลือ ${left} ใบ`:''].filter(Boolean).join(' / ')});
+ document.querySelectorAll('.incart').forEach(d=>{const id=d.dataset.for,n=q(id),left=stock?stock[id]:null;d.textContent=[n?`อยู่ในตะกร้า ${n} ใบ`+(n>=lim.maxPerDesign?` (สูงสุด ${lim.maxPerDesign} ใบต่อออเดอร์)`:''):'',left===0?'หมดแล้ว':left!=null&&left<=20?`เหลือ ${left} ใบ`:''].filter(Boolean).join(' / ')});
  const T=totals();
  const items=P.filter(p=>q(p.id)).map(p=>`<div class="row">${stk(p,0)}<div><b>${p.name}</b><small>${q(p.id)} × 25฿</small></div><span class="amt">${baht(q(p.id)*SINGLE)}</span></div>`);
  if(q('set'))items.push(`<div class="row"><div class="stk"><img src="img/cat.jpg" alt=""></div><div><b>เซ็ตแมวอยู่นี่ ครบ 5 ลาย</b><small>${q('set')} × 99฿</small></div><span class="amt">${baht(q('set')*SET)}</span></div>`);
@@ -298,8 +298,9 @@ function render(){
  $('#swap').classList.toggle('on',P.every(p=>q(p.id)>=1));
  $('#pill').textContent=T.count?`ตะกร้า ${T.count} ใบ ${baht(T.total)}`:'ตะกร้าว่าง';
  $('#toPay').disabled=!T.sub||!!blocked();
- P.forEach(p=>{const out=!!stock&&!stock[p.id];$('#d-'+p.id).classList.toggle('soldout',out);document.querySelector(`.step[data-id="${p.id}"]`).classList.toggle('off',out)});
- const setOut=!!stock&&P.some(p=>!stock[p.id]);document.querySelector('.step[data-id="set"]').classList.toggle('off',setOut);
+ P.forEach(p=>{const out=!!stock&&!stock[p.id];$('#d-'+p.id).classList.toggle('soldout',out);document.querySelector(`.step[data-id="${p.id}"]`).classList.toggle('off',out||q(p.id)>=lim.maxPerDesign)});
+ document.querySelectorAll('.capNote').forEach(n=>n.textContent=`สั่งได้ลายละไม่เกิน ${lim.maxPerDesign} ใบ`);
+ const setOut=!!stock&&P.some(p=>!stock[p.id]);document.querySelector('.step[data-id="set"]').classList.toggle('off',setOut||q('set')>=lim.maxSets);
  $('#setNote').textContent=setOut?'เซ็ตหมดแล้ว เพราะบางลายหมด ยังเลือกลายเดี่ยวที่เหลือได้':'แยกซื้อ 125฿ เซ็ตนี้ถูกกว่า 26฿';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.step button');if(!b)return;const id=b.parentElement.dataset.id,d=+b.dataset.d;if(d>0&&!fits(id))return;setQ(id,q(id)+d);if(d>0)toast(id==='set'?'หยิบเซ็ตแมวอยู่นี่แล้ว':`หยิบ ${P.find(p=>p.id===id).name} แล้ว`)});

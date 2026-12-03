@@ -73,7 +73,13 @@ function setup() {
 }
 
 /* ---------- หน้าเว็บถามราคา/สต็อก/พร้อมเพย์ ---------- */
-function doGet() {
+function doGet(e) {
+  // หน้าเว็บถามสถานะออเดอร์ที่ส่งไปแล้ว (ตอนเน็ตหลุดหรือรอนาน) ด้วยรหัสที่หน้าเว็บสุ่มไว้
+  const key = cleanKey(e && e.parameter && e.parameter.order);
+  if (key) {
+    const hit = CacheService.getScriptCache().get('o:' + key);
+    return json(hit ? Object.assign({ ok: true, found: true }, JSON.parse(hit)) : { ok: true, found: false });
+  }
   const cfg = readConfig();
   return json({ ok: true, promptpay: normalizePromptPay(cfg.promptpay), stock: readStock().left, price: PRICE,
     preorder: preorder(cfg), accepting: isAccepting(cfg), limits: limitsOf(cfg) });
@@ -98,10 +104,15 @@ function doPost(e) {
     const c = cleanCustomer(body.customer || {});
     const slip = cleanSlip(body.slip);
 
+    const key = cleanKey(body.key);
+    const cache = CacheService.getScriptCache();
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     let id;
     try {
+      // ส่งซ้ำด้วยรหัสเดิม (เน็ตหลุด/กดซ้ำ) = คืนออเดอร์เดิม ไม่สร้างใหม่ ไม่ตัดสต็อกซ้ำ
+      const seen = key && cache.get('o:' + key);
+      if (seen) return json(Object.assign({ ok: true, repeat: true }, JSON.parse(seen)));
       const recent = recentOrders();
       if (recent.today >= lim.maxPerDay) throw fail('daily_cap', 'วันนี้รับออเดอร์ครบแล้ว พรุ่งนี้มาใหม่นะ');
       if ((recent.pendingByPhone[c.phone] || 0) >= lim.maxPendingPerPhone) {
@@ -129,6 +140,7 @@ function doPost(e) {
         `=HYPERLINK("${file.webViewLink}","ดูสลิป")`, JSON.stringify(items), '',
       ]);
       SpreadsheetApp.flush();
+      if (key) cache.put('o:' + key, JSON.stringify({ id, total: t.total }), 21600);
     } finally {
       lock.releaseLock();
     }
@@ -334,6 +346,7 @@ function normalizePromptPay(v) {
   const d = String(v == null ? '' : v).replace(/\D/g, '');
   return d.length === 9 ? '0' + d : d;
 }
+function cleanKey(v) { const k = String(v == null ? '' : v); return /^[A-Za-z0-9-]{8,64}$/.test(k) ? k : ''; }
 function fail(code, message) { const e = new Error(message); e.code = code; return e; }
 function json(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);

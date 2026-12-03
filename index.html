@@ -255,7 +255,7 @@ let PP='0812345678',stock=null,slipFile=null;
 const DEMO=!!window.SIHLUD_DEMO;
 let pre={open:true,closeAt:'2027-01-20T16:59:00.000Z',shipDate:'2027-01-30'};
 const isClosed=()=>!pre.open||(!!pre.closeAt&&Date.now()>Date.parse(pre.closeAt));
-let accepting=true,lim={maxSets:5,maxPerDesign:10};
+let accepting=true,lim={maxSets:5,maxPerDesign:10},sending=false;
 const allSold=()=>!!stock&&P.every(p=>!stock[p.id]);
 function blocked(){return isClosed()?'ปิดรับพรีออเดอร์แล้ว':!accepting?'ร้านปิดรับออเดอร์ชั่วคราว ลองใหม่อีกทีนะ':allSold()?'SOLD OUT หมดทุกลายแล้ว ขอบคุณที่สนใจนะ':''}
 const thDate=v=>v?new Date(v.length===10?v+'T00:00:00+07:00':v).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}):'';
@@ -283,7 +283,8 @@ let cart={};try{const raw=JSON.parse(localStorage.getItem('slc')||'{}');for(cons
 const q=id=>cart[id]||0;
 function totals(){const singles=P.reduce((s,p)=>s+q(p.id),0);const sub=singles*SINGLE+q('set')*SET;const ship=sub===0||sub>=FREE?0:SHIP;return{singles,sub,ship,total:sub+ship,count:singles+q('set')*5}}
 let tId;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tId);tId=setTimeout(()=>t.classList.remove('on'),1600)}
-function setQ(id,n){cart[id]=Math.max(0,Math.min(99,n));try{localStorage.setItem('slc',JSON.stringify(cart))}catch(e){}render()}
+function setQ(id,n){if(sending)return;cart[id]=Math.max(0,Math.min(99,n));try{localStorage.setItem('slc',JSON.stringify(cart))}catch(e){}render();
+ if(!$('#stepPay').classList.contains('hidden')){show('#stepForm');$('#ferr').textContent='ตะกร้าเปลี่ยนแล้ว กดไปหน้าจ่ายเงินใหม่เพื่อรับ QR ยอดล่าสุดนะ'}}
 function render(){
  document.querySelectorAll('.step').forEach(s=>s.querySelector('output').textContent=q(s.dataset.id));
  document.querySelectorAll('.incart').forEach(d=>{const id=d.dataset.for,n=q(id),left=stock?stock[id]:null;d.textContent=[n?`อยู่ในตะกร้า ${n} ใบ`+(n>=lim.maxPerDesign?` (สูงสุด ${lim.maxPerDesign} ใบต่อออเดอร์)`:''):'',left===0?'หมดแล้ว':left!=null&&left<=20?`เหลือ ${left} ใบ`:''].filter(Boolean).join(' / ')});
@@ -357,32 +358,40 @@ f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(
   if(blocked()){$('#ferr').textContent=blocked();return}
   if(changed){$('#ferr').textContent='สต็อกเพิ่งเปลี่ยน ตะกร้าถูกปรับแล้ว ตรวจรายการอีกครั้งแล้วกดใหม่นะ';return}
   T=totals();if(!T.sub){$('#ferr').textContent='ลายที่เลือกหมดแล้ว เลือกลายอื่นได้เลย';return}}
- order={...v,total:T.total};
+ order={...v,total:T.total,items:{...cart},key:newKey()};
  $('#payAmt').textContent=baht(T.total);
  try{const qr=qrcode(0,'M');qr.addData(promptpay(PP,T.total));qr.make();$('#qr').innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(err){$('#qr').textContent='สร้าง QR ไม่ได้ โอนเข้าพร้อมเพย์ '+ppFmt()+' ตามยอดนี้ได้เลย'}
  $('#ppTxt').textContent=ppFmt();
  show('#stepPay');
 };
 function show(id){['#stepForm','#stepPay','#stepDone'].forEach(s=>$(s).classList.toggle('hidden',s!==id));$(id).scrollIntoView({block:'start'})}
-$('#back').onclick=()=>show('#stepForm');
+$('#back').onclick=()=>{if(!sending)show('#stepForm')};
 $('#slip').onchange=e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){$('#perr').textContent='สลิปต้องเป็นไฟล์รูปภาพ';return}
- slipFile=file;$('#perr').textContent='';const img=$('#slipImg');img.src=URL.createObjectURL(file);img.classList.remove('hidden');$('#slipTxt').textContent='แนบสลิปแล้ว แตะเพื่อเปลี่ยน';$('#send').disabled=false};
-function done(id,total){$('#oid').textContent=id;$('#oamt').textContent=baht(total);$('#oname').textContent=order.name;$('#oaddr').textContent=order.addr+' '+order.zip;$('#ocontact').textContent=order.contact||('เบอร์ '+order.phone);
+ slipFile=file;$('#perr').textContent='';const img=$('#slipImg');img.src=URL.createObjectURL(file);img.classList.remove('hidden');$('#slipTxt').textContent='แนบสลิปแล้ว แตะเพื่อเปลี่ยน';if(!sending)$('#send').disabled=false};
+function done(id,total){$('#perr').textContent='';$('#oid').textContent=id;$('#oamt').textContent=baht(total);$('#oname').textContent=order.name;$('#oaddr').textContent=order.addr+' '+order.zip;$('#ocontact').textContent=order.contact||('เบอร์ '+order.phone);
  cart={};try{localStorage.removeItem('slc');localStorage.removeItem('slf')}catch(e){}f.reset();render();show('#stepDone')}
 async function shrink(file){try{const bmp=await createImageBitmap(file);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
  catch(e){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)})}}
+function newKey(){try{return crypto.randomUUID()}catch(e){return 'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)}}
+async function postOrder(body){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),window.SIHLUD_TIMEOUT_MS||45000);
+ try{return await fetch(API,{method:'POST',body:JSON.stringify(body),signal:ac.signal}).then(r=>r.json())}finally{clearTimeout(t)}}
+// เน็ตหลุดหรือรอนาน: ถามหลังบ้านว่าออเดอร์รหัสนี้เข้าแล้วหรือยัง
+async function lookup(key){for(let i=0;i<4;i++){try{const d=await fetch(API+'?order='+encodeURIComponent(key)).then(r=>r.json());if(d&&d.found)return d}catch(e){}await new Promise(r=>setTimeout(r,4000))}return null}
 $('#send').onclick=async()=>{
+ if(sending)return;
  if(!API&&DEMO){done('SL-'+Date.now().toString(36).slice(-5).toUpperCase(),order.total);return}
- const btn=$('#send');btn.disabled=true;btn.textContent='กำลังส่ง…';$('#perr').textContent='';
- try{const items={...cart};const {total,website,...customer}=order;
-  const r=await fetch(API,{method:'POST',body:JSON.stringify({items,customer,website,slip:{data:await shrink(slipFile)}})}).then(r=>r.json());
-  if(r.ok){done(r.id,r.total);return}
-  if(r.error==='out_of_stock'){stock=r.stock;applyPre();clampCart();render()}
-  if(r.error==='paused'){accepting=false;applyPre();render()}
-  if(r.error==='closed'){pre.open=false;applyPre();render()}
-  $('#perr').textContent=r.message||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง';
- }catch(e){$('#perr').textContent='ส่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วกดส่งอีกครั้ง'}
- btn.disabled=false;btn.textContent='ส่งออเดอร์'};
+ sending=true;const btn=$('#send');btn.disabled=true;btn.textContent='กำลังส่ง…';
+ $('#perr').textContent='กำลังส่งออเดอร์ ใช้เวลาราว 10 วินาที อย่าเพิ่งปิดหน้านี้นะ';
+ const {total,website,key,items,...customer}=order;let r=null;
+ try{r=await postOrder({key,items,customer,website,slip:{data:await shrink(slipFile)}})}catch(e){}
+ if(!r){$('#perr').textContent='เน็ตช้านิดนึง กำลังเช็กว่าออเดอร์เข้าแล้วหรือยัง…';r=await lookup(key)}
+ sending=false;btn.textContent='ส่งออเดอร์';
+ if(r&&r.ok&&r.id){done(r.id,r.total);return}
+ btn.disabled=false;
+ if(r&&r.error==='out_of_stock'){stock=r.stock;applyPre();clampCart();render()}
+ if(r&&r.error==='paused'){accepting=false;applyPre();render()}
+ if(r&&r.error==='closed'){pre.open=false;applyPre();render()}
+ $('#perr').textContent=(r&&r.message)||'ยังส่งไม่สำเร็จ กดส่งอีกครั้งได้เลย ระบบจะไม่สั่งซ้ำ'};
 $('#again').onclick=()=>{$('#slipImg').classList.add('hidden');$('#slip').value='';$('#slipTxt').textContent='แตะเพื่อแนบสลิป';$('#send').disabled=true;slipFile=null;show('#stepForm');$('#drops').scrollIntoView()};
 
 /* PromptPay EMVCo payload */

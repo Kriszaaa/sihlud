@@ -64,7 +64,8 @@ function setup() {
 
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('SLIP_FOLDER_ID')) {
-    props.setProperty('SLIP_FOLDER_ID', DriveApp.createFolder('ซิหลูด สลิป').getId());
+    const folder = Drive.Files.create({ name: 'ซิหลูด สลิป', mimeType: 'application/vnd.google-apps.folder' }, null, { fields: 'id' });
+    props.setProperty('SLIP_FOLDER_ID', folder.id);
   }
   const def = ss.getSheetByName('Sheet1') || ss.getSheetByName('ชีต1');
   if (def && ss.getSheets().length > 1 && def.getLastRow() === 0) ss.deleteSheet(def);
@@ -105,13 +106,14 @@ function doPost(e) {
       DESIGNS.forEach(d => st.range(d.id).setValue(st.left[d.id] - need[d.id]));
 
       id = nextOrderId();
-      const file = DriveApp.getFolderById(slipFolderId())
-        .createFile(Utilities.newBlob(slip.bytes, slip.mime, `${id}.${slip.ext}`));
+      // ใช้ Drive API (Advanced Service) เพราะรองรับสิทธิ์แบบแคบ drive.file ที่เห็นได้แค่ไฟล์ที่สคริปต์สร้างเอง
+      const file = Drive.Files.create({ name: `${id}.${slip.ext}`, parents: [slipFolderId()] },
+        Utilities.newBlob(slip.bytes, slip.mime, `${id}.${slip.ext}`), { fields: 'id,webViewLink' });
 
       sheet('Orders').appendRow([
         id, new Date(), STATUS[0], '', c.name, "'" + c.phone, c.contact, c.addr, "'" + c.zip, c.note,
         describe(items), t.sub, t.ship, t.total,
-        `=HYPERLINK("${file.getUrl()}","ดูสลิป")`, JSON.stringify(items), '',
+        `=HYPERLINK("${file.webViewLink}","ดูสลิป")`, JSON.stringify(items), '',
       ]);
       SpreadsheetApp.flush();
     } finally {
@@ -265,11 +267,11 @@ function json(o) {
 function checkSetup() {
   const cfg = readConfig();
   const stock = readStock().left;
-  const folder = DriveApp.getFolderById(slipFolderId());
+  const folder = Drive.Files.get(slipFolderId(), { fields: 'name' });
   const report = {
     orders: sheet('Orders').getLastRow() - 1,
     stock: stock,
-    slipFolder: folder.getName(),
+    slipFolder: folder.name,
     promptpay: String(cfg.promptpay || ''),
     notifyEmail: String(cfg.notify_email || ''),
     preorder: preorder(cfg),

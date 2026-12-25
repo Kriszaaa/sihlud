@@ -3,61 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ซิหลูด ป้ายห้ามจอด ยกเว้นคนที่ใช่</title>
+<title>ถนนซิหลูด เขตคนไม่กล้าชวน</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="ป้ายที่โดนสติ๊กเกอร์ซิหลูดแปะทับ 5 ลาย แตะแต่ละแผ่นเพื่อดูคำชวนและสั่งซื้อ">
-<meta name="theme-color" content="#0c0c0e">
+<meta name="description" content="ป้ายชื่อถนนที่โดนสติ๊กเกอร์ซิหลูดแปะไว้ 5 แผ่น เลื่อนลงให้เวลาผ่านไปจนค่ำ แล้วแตะแต่ละแผ่นเพื่อดูคำชวน">
+<meta name="theme-color" content="#0b1022">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800;900&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@600;700&family=Kanit:wght@600;800;900&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* IDEA ป้ายจราจรริมถนนตอนกลางคืน ที่โดนสติ๊กเกอร์ซิหลูดตบแปะทีละแผ่น แตะแผ่นไหน แผ่นนั้นลอกออกมาเล่าเรื่องตัวเอง */
-:root{--night:#0c0c0e;--ink:#f3f0ea;--muted:#aaa49b;--tape:#f39a3b;--red:#d6262c;--blue:#1d4f9e;--S:min(58vmin,520px)}
+/* IDEA ป้ายชื่อถนนแบบกรุงเทพฯ ที่ใครสักคนแอบแปะสติ๊กเกอร์ไว้ เลื่อนหน้า = เวลาผ่านไปจากบ่ายสามถึงสามทุ่ม แดดอ่อน > เย็น > ค่ำ > ไฟถนนสีส้มติด */
+:root{--ink:#f3f0ea;--muted:#c9c3b8;--tape:#f39a3b;--sx:-2px;--sy:3px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:var(--night);color:var(--ink);font:16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,.disp{font-family:Kanit,sans-serif;margin:0;line-height:1.05}
-a{color:inherit}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #6ea0ff;outline-offset:4px}
-.noise{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.lamp{position:fixed;left:50%;top:-30vh;width:120vmax;height:120vh;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,214,150,.13),transparent 55%)}
+html,body{margin:0}
+body{background:#0b1022;color:var(--ink);font:16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Kanit,sans-serif;margin:0;line-height:1.05}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6ea0ff;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px)}
-.logo{font:900 24px/1 Kanit,sans-serif;text-decoration:none;background:var(--ink);color:var(--night);padding:4px 10px 6px;border-radius:6px;transform:rotate(-3deg)}
-nav .links{margin-inline-start:auto;display:flex;gap:18px;font-weight:600}
+.logo{font:900 24px/1 Kanit,sans-serif;text-decoration:none;background:var(--ink);color:#111;padding:4px 10px 6px;border-radius:6px;transform:rotate(-3deg)}
+nav .links{margin-inline-start:auto;display:flex;gap:18px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 nav .links a{text-decoration:none;padding:10px 2px}
-.pill{background:var(--tape);color:#151413;border-radius:999px;padding:10px 16px!important}
+.pill{background:var(--tape);color:#151413;border-radius:999px;padding:10px 16px!important;text-shadow:none}
 
-/* street */
-.street{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 32px;position:relative}
-.sign{position:relative;width:var(--S);aspect-ratio:1}
-.plate{position:absolute;inset:0;border-radius:50%;background:var(--blue);border:calc(var(--S)*.085) solid var(--red);box-shadow:0 0 0 calc(var(--S)*.014) #e9e9ea,0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
-.plate::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:calc(var(--S)*.085);background:var(--red);transform:translate(-50%,-50%) rotate(45deg)}
-.bolt{position:absolute;width:calc(var(--S)*.03);aspect-ratio:1;border-radius:50%;background:#9b9ea3;box-shadow:inset 0 -2px 2px rgba(0,0,0,.4);left:50%;transform:translateX(-50%);z-index:1}
-.bolt.t{top:calc(var(--S)*.018)}.bolt.b{bottom:calc(var(--S)*.018)}
-.pole{width:calc(var(--S)*.06);height:calc(var(--S)*.16);background:linear-gradient(90deg,#5d6066,#c7c9cc 40%,#7a7d82);margin-top:-2px}
-.sub{background:#f2f2f0;color:#111;border:4px solid var(--red);border-radius:8px;padding:6px 18px 8px;font:800 clamp(16px,3.4vmin,24px)/1.2 Kanit,sans-serif;text-align:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
-.pole.low{height:calc(var(--S)*.22)}
-.hint{margin:18px 0 0;color:var(--muted);text-align:center}
-.pre{margin:4px 0 0;color:var(--muted);font-size:14px;text-align:center}
+/* scene */
+.track{height:420vh;position:relative}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(to bottom,var(--skyT,#4f97e3),var(--skyB,#cfe6f7))}
+.sun{position:absolute;width:13vmin;aspect-ratio:1;border-radius:50%;left:var(--sunX,78%);top:var(--sunY,16%);transform:translate(-50%,-50%);background:radial-gradient(circle,#fffdf3 0 38%,var(--sunC,#fff4c8) 40%,transparent 70%);box-shadow:0 0 12vmin 4vmin var(--sunG,rgba(255,246,210,.55))}
+.stars{position:absolute;inset:0 0 35% 0;opacity:var(--stars,0);background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 28% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 44% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 63% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 81% 26%,#fff,transparent),radial-gradient(1.1px 1.1px at 91% 6%,#fff,transparent),radial-gradient(1.3px 1.3px at 6% 38%,#fff,transparent),radial-gradient(1.2px 1.2px at 55% 36%,#fff,transparent)}
+.cloud{position:absolute;height:7vmin;border-radius:99px;background:var(--cloud,rgba(255,255,255,.85));filter:blur(6px);opacity:var(--cloudO,.9)}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud::before{width:45%;height:160%;left:15%;bottom:20%}.cloud::after{width:35%;height:130%;left:48%;bottom:25%}
+.c1{width:26vmin;left:calc(8% - var(--drift,0)*8%);top:22%}.c2{width:20vmin;left:calc(62% - var(--drift,0)*10%);top:10%}.c3{width:30vmin;left:calc(80% - var(--drift,0)*6%);top:34%}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}
+.city .b{fill:var(--bld,#5b6f86)}
+.city .w{fill:#ffd27a;opacity:var(--win,0)}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path{fill:none;stroke:var(--wire,#26303b);stroke-width:2.2}
+.lamp{position:absolute;right:0;top:4vh;width:min(46vw,520px);height:auto;pointer-events:none}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--glow,0);background:radial-gradient(ellipse 55vmax 70vmax at var(--lx,82%) var(--ly,14%),rgba(255,150,60,.55),rgba(255,120,40,.18) 40%,transparent 70%)}
+.bulb{position:absolute;pointer-events:none;width:5vmin;aspect-ratio:1;border-radius:50%;left:var(--lx,82%);top:var(--ly,14%);transform:translate(-50%,-50%);background:#ffd9a0;box-shadow:0 0 4vmin 2vmin rgba(255,170,80,.9);opacity:var(--glow,0)}
+.rig{position:absolute;left:50%;top:17vh;width:min(92vw,1000px,98vh);transform:translateX(-50%) scale(var(--zoom,1));transform-origin:50% 20%;filter:brightness(var(--br,1)) sepia(var(--sep,0)) saturate(var(--sat,1)) hue-rotate(var(--hue,0deg))}
+.rig svg{display:block;width:100%;height:auto;overflow:visible}
+.clock{position:absolute;left:max(4vw,16px);bottom:24px;z-index:5;display:flex;align-items:baseline;gap:12px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.clock b{font:800 clamp(28px,5vw,44px)/1 Kanit,sans-serif;font-variant-numeric:tabular-nums}
+.hint{position:absolute;right:max(4vw,16px);bottom:24px;z-index:5;max-width:min(60vw,320px);text-align:right;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 
-/* stickers: ให้เหมือนของจริง กระดาษขาวบาง ลายอยู่กลางวง ขอบขาวรอบ มุกขาวนวลมีเงาวาวอ่อนๆ เงาตกกระทบน้อย */
-.stk{position:absolute;z-index:2;padding:0;border:0;background:none;cursor:pointer;width:calc(var(--S)*var(--w));aspect-ratio:1;left:var(--x);top:var(--y);transform:rotate(var(--r));animation:slap .45s cubic-bezier(.25,1.25,.5,1) both;animation-delay:calc(.35s + var(--i)*.28s)}
+/* stickers: กระดาษมุกบาง ขนาด 5 ซม. จริงเทียบกับป้าย */
+.stk{position:absolute;z-index:2;padding:0;border:0;background:none;cursor:pointer;width:var(--w);aspect-ratio:1;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r))}
+.stk::before{content:"";position:absolute;inset:-60%}
 .stk.sq{aspect-ratio:1.12}
-.face{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:#fdfcf9;padding:9%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 .5px 0 rgba(0,0,0,.3),0 1.5px 2px rgba(0,0,0,.35),0 6px 12px -6px rgba(0,0,0,.55);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.face{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:#fdfcf9;padding:9%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 .5px 0 rgba(0,0,0,.35),var(--sx) var(--sy) 3px rgba(0,0,0,.45);overflow:hidden;transition:transform .25s ease}
 .sq .face{border-radius:3%;padding:6%}
 .face img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.5) 45%,rgba(255,250,238,.35) 49%,transparent 58%);background-size:260% 260%;background-position:var(--gx,30%) 50%;mix-blend-mode:soft-light;transition:background-position .5s ease}
-.stk:hover .face,.stk:focus-visible .face{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 1px 0 rgba(0,0,0,.25),0 4px 6px rgba(0,0,0,.3),0 14px 20px -8px rgba(0,0,0,.6)}
-.stk:hover .face::after{background-position:85% 50%}
-.stk.main{z-index:3}
-.sold{position:absolute;left:-8%;right:-8%;top:44%;background:var(--tape);color:#111;font:900 calc(var(--S)*.045)/1.4 Kanit,sans-serif;text-align:center;transform:rotate(-14deg);box-shadow:0 2px 5px rgba(0,0,0,.4);opacity:.95}
-@keyframes slap{0%{opacity:0;transform:translateY(-14px) rotate(calc(var(--r) - 8deg)) scale(1.18)}55%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.5) 45%,rgba(255,250,238,.35) 49%,transparent 58%);background-size:260% 260%;background-position:var(--gx,30%) 50%;mix-blend-mode:soft-light}
+.curved .face::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.38),transparent 30%,transparent 62%,rgba(0,0,0,.42))}
+.stk:hover .face,.stk:focus-visible .face{transform:translateY(-6%) rotate(-2deg)}
+.sold{position:absolute;left:-10%;right:-10%;top:40%;background:var(--tape);color:#111;font:900 10px/1.4 Kanit,sans-serif;text-align:center;transform:rotate(-14deg)}
+
+/* after scene */
+.end{position:relative;background:#0b1022;padding:80px max(5vw,20px) 96px;text-align:center}
+.end h2{font-size:clamp(34px,6vw,64px);font-weight:900}
+.end p{color:var(--muted);max-width:560px;margin:14px auto 0}
+.buy{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.end .buy{justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;border:2px solid var(--ink);font:800 18px/1 Kanit,sans-serif;text-decoration:none;background:var(--ink);color:#0b1022;box-shadow:4px 4px 0 var(--tape)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tape)}
 
 /* detail */
-.detail{position:fixed;inset:0;z-index:20;background:var(--night);overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:96px max(5vw,20px) 48px;background:radial-gradient(circle at 28% 50%,color-mix(in srgb,var(--c) 26%,transparent),transparent 42%),var(--night)}
+.detail{position:fixed;inset:0;z-index:20;overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:96px max(5vw,20px) 48px;background:radial-gradient(circle at 28% 50%,color-mix(in srgb,var(--c) 26%,transparent),transparent 42%),#0b1022}
 .detail[hidden],.back[hidden]{display:none}
-.back{position:fixed;left:max(4vw,16px);top:72px;z-index:21;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--night);cursor:pointer;font-weight:600}
+.back{position:fixed;left:max(4vw,16px);top:72px;z-index:21;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#0b1022;cursor:pointer;font-weight:600}
 .big{justify-self:center;width:min(100%,500px);aspect-ratio:1;transform:rotate(-4deg)}
 .big.sq{aspect-ratio:1.12;width:min(100%,520px)}
 .big .face{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 1px 0 rgba(0,0,0,.3),0 3px 4px rgba(0,0,0,.35),0 30px 50px -24px rgba(0,0,0,.85)}
@@ -66,34 +83,92 @@ nav .links a{text-decoration:none;padding:10px 2px}
 .info h2{font-size:clamp(44px,7vw,84px);font-weight:900}
 .quote{margin:16px 0;font:800 clamp(22px,3vw,30px)/1.3 Kanit,sans-serif;color:var(--c2)}
 .occ{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.occ li{border:1.5px solid var(--line,rgba(255,255,255,.3));border-radius:999px;padding:6px 14px;font-size:15px}
-.buy{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;border:2px solid var(--ink);font:800 18px/1 Kanit,sans-serif;text-decoration:none;background:var(--ink);color:var(--night);box-shadow:4px 4px 0 var(--tape)}
-.btn.alt{background:transparent;color:var(--ink);box-shadow:none}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tape)}
+.occ li{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:15px}
 .small{margin-top:18px;color:var(--muted);font-size:14px}
 .small a{color:var(--ink)}
-@media(max-width:760px){.detail{grid-template-columns:1fr;align-items:start;padding-top:128px}.big{width:min(70vw,340px)}.big.sq{width:min(78vw,360px)}.detail{background:radial-gradient(circle at 50% 26%,color-mix(in srgb,var(--c) 26%,transparent),transparent 48%),var(--night)}nav .links a:not(.pill){display:none}}
-@media(prefers-reduced-motion:reduce){.stk{animation:none}.stk .face{transition:none}::view-transition-group(*){animation-duration:0s!important}}
+@media(max-width:760px){.detail{grid-template-columns:1fr;align-items:start;padding-top:128px;background:radial-gradient(circle at 50% 26%,color-mix(in srgb,var(--c) 26%,transparent),transparent 48%),#0b1022}.big{width:min(70vw,340px)}.big.sq{width:min(78vw,360px)}nav .links a:not(.pill){display:none}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.stk .face{transition:none}::view-transition-group(*){animation-duration:0s!important}}
 </style>
 </head>
 <body>
-<div class="lamp" aria-hidden="true"></div>
-<div class="noise" aria-hidden="true"></div>
 <nav><a class="logo" href="../">ซิหลูด</a><span class="links"><a href="../gift/">ไกด์ของขวัญ</a><a class="pill" href="../#order">สั่งซื้อ</a></span></nav>
+<h1 class="vh">ซิหลูด The silhouette collection: ถนนซิหลูด เขตคนไม่กล้าชวน</h1>
 
-<main class="street" id="street">
-  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ซิหลูด The silhouette collection</h1>
-  <div class="sign" id="sign">
-    <div class="plate" aria-hidden="true"></div>
-    <span class="bolt t" aria-hidden="true"></span><span class="bolt b" aria-hidden="true"></span>
+<div class="track" id="track">
+<div class="scene" id="scene">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div>
+  <svg class="wires" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 70 Q 300 170 1020 110"/><path d="M-20 96 Q 380 210 1020 140"/><path d="M-20 120 Q 260 230 1020 190"/><path d="M-20 40 Q 520 120 1020 60"/><path d="M-20 150 Q 450 260 1020 230"/>
+  </svg>
+  <svg class="city" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="b"><rect x="0" y="150" width="90" height="150"/><rect x="80" y="90" width="70" height="210"/><rect x="150" y="170" width="110" height="130"/><rect x="250" y="60" width="60" height="240"/><rect x="300" y="130" width="120" height="170"/><rect x="410" y="185" width="90" height="115"/><rect x="560" y="110" width="80" height="190"/><rect x="630" y="160" width="130" height="140"/><rect x="750" y="40" width="70" height="260"/><rect x="810" y="140" width="100" height="160"/><rect x="900" y="100" width="100" height="200"/></g>
+    <g class="w"><rect x="95" y="110" width="10" height="8"/><rect x="120" y="140" width="10" height="8"/><rect x="265" y="80" width="10" height="8"/><rect x="285" y="120" width="10" height="8"/><rect x="265" y="170" width="10" height="8"/><rect x="330" y="160" width="12" height="8"/><rect x="380" y="200" width="12" height="8"/><rect x="580" y="130" width="10" height="8"/><rect x="610" y="180" width="10" height="8"/><rect x="660" y="190" width="12" height="8"/><rect x="765" y="70" width="10" height="8"/><rect x="790" y="120" width="10" height="8"/><rect x="765" y="200" width="10" height="8"/><rect x="840" y="170" width="12" height="8"/><rect x="930" y="130" width="10" height="8"/><rect x="960" y="190" width="10" height="8"/></g>
+  </svg>
+
+  <div class="rig" id="rig">
+    <svg viewBox="0 0 1000 1500" role="img" aria-label="ป้ายชื่อถนน ถนนซิหลูด Thanon Sihlud เขตคนไม่กล้าชวน มีสติ๊กเกอร์แปะอยู่">
+      <defs>
+        <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3e44"/><stop offset=".25" stop-color="#1b1d21"/><stop offset="1" stop-color="#0e0f11"/></linearGradient>
+        <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#121315"/><stop offset=".35" stop-color="#4a4e55"/><stop offset=".55" stop-color="#25282c"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
+        <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a62cf"/><stop offset="1" stop-color="#1c48ad"/></linearGradient>
+        <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a62"/><stop offset="1" stop-color="#1f6b4a"/></linearGradient>
+        <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+      </defs>
+      <!-- pole -->
+      <rect x="466" y="540" width="68" height="2600" fill="url(#pole)"/>
+      <rect x="448" y="600" width="104" height="26" rx="8" fill="url(#iron)"/>
+      <rect x="456" y="626" width="88" height="14" rx="5" fill="#16181b"/>
+      <!-- lower bracket holding district plate -->
+      <path d="M300 436 C 286 500 320 548 420 556 L 580 556 C 680 548 714 500 700 436" fill="none" stroke="url(#iron)" stroke-width="18" stroke-linecap="round"/>
+      <circle cx="292" cy="470" r="15" fill="none" stroke="#141518" stroke-width="9"/><circle cx="708" cy="470" r="15" fill="none" stroke="#141518" stroke-width="9"/>
+      <rect x="330" y="452" width="340" height="80" rx="5" fill="url(#green)" stroke="#0f1012" stroke-width="5"/>
+      <text x="500" y="506" text-anchor="middle" font-family="Sarabun,sans-serif" font-weight="600" font-size="40" fill="#fff">เขตคนไม่กล้าชวน</text>
+      <ellipse cx="500" cy="566" rx="76" ry="28" fill="url(#iron)"/>
+      <path d="M440 566 q 20 -22 60 -22 q 40 0 60 22" fill="none" stroke="#4b5057" stroke-width="3"/>
+      <!-- end posts with finials -->
+      <g fill="url(#iron)">
+        <rect x="30" y="92" width="22" height="380" rx="4"/><rect x="948" y="92" width="22" height="380" rx="4"/>
+        <circle cx="41" cy="80" r="17"/><circle cx="959" cy="80" r="17"/>
+        <path d="M41 46 l7 20 h-14z"/><path d="M959 46 l7 20 h-14z"/>
+        <ellipse cx="41" cy="112" rx="18" ry="7"/><ellipse cx="959" cy="112" rx="18" ry="7"/>
+        <ellipse cx="41" cy="440" rx="18" ry="7"/><ellipse cx="959" cy="440" rx="18" ry="7"/>
+        <circle cx="41" cy="486" r="15"/><circle cx="959" cy="486" r="15"/>
+        <path d="M33 498 L41 528 L49 498z"/><path d="M951 498 L959 528 L967 498z"/>
+      </g>
+      <!-- frame + blue plate -->
+      <rect x="52" y="112" width="896" height="328" rx="6" fill="url(#iron)"/>
+      <rect x="74" y="132" width="852" height="288" rx="3" fill="url(#blue)"/>
+      <text x="500" y="268" text-anchor="middle" font-family="Sarabun,sans-serif" font-weight="700" font-size="124" fill="#f7f8fa">ถนนซิหลูด</text>
+      <text x="500" y="378" text-anchor="middle" font-family="Sarabun,sans-serif" font-weight="600" font-size="70" fill="#f7f8fa">Thanon Sihlud</text>
+      <g fill="#c9cdd3"><circle cx="92" cy="150" r="5"/><circle cx="908" cy="150" r="5"/><circle cx="92" cy="402" r="5"/><circle cx="908" cy="402" r="5"/></g>
+      <rect x="74" y="132" width="852" height="288" rx="3" fill="url(#sheen)"/>
+      <!-- top crest (bulb + kanok leaves) -->
+      <g fill="url(#iron)">
+        <path d="M330 114 C 380 112 400 84 440 90 C 456 92 462 74 480 72 L 520 72 C 538 74 544 92 560 90 C 600 84 620 112 670 114 Z"/>
+        <path d="M392 108 c 14 -26 40 -30 52 -16" fill="none" stroke="#3b4046" stroke-width="4"/><path d="M608 108 c -14 -26 -40 -30 -52 -16" fill="none" stroke="#3b4046" stroke-width="4"/>
+        <ellipse cx="500" cy="44" rx="40" ry="34"/>
+        <rect x="486" y="70" width="28" height="12" rx="3"/>
+        <path d="M500 -6 l7 18 h-14z"/><ellipse cx="500" cy="14" rx="9" ry="5"/>
+        <path d="M478 30 q 22 -14 44 0" fill="none" stroke="#4b5057" stroke-width="3"/>
+      </g>
+    </svg>
   </div>
-  <div class="pole" aria-hidden="true"></div>
-  <p class="sub">ห้ามจอด<br>ยกเว้นคนที่ใช่</p>
-  <div class="pole low" aria-hidden="true"></div>
-  <p class="hint">แตะสติ๊กเกอร์ที่แปะอยู่ เพื่อดูว่าแต่ละลายชวนอะไร</p>
-  <p class="pre" id="pre">แผ่นละ 25฿ / เซ็ต 5 ลาย 99฿ / พรีออเดอร์ถึง 20 ม.ค. 70</p>
-</main>
+  <svg class="lamp" viewBox="0 0 520 300" aria-hidden="true"><path d="M520 300 V 40 Q 520 20 500 20 H 360 Q 330 20 322 40" fill="none" stroke="#16181b" stroke-width="12"/><path d="M290 40 h70 l-10 22 h-50z" fill="#16181b"/></svg>
+  <div class="bulb" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <p class="clock" aria-hidden="true"><b id="clock">15:00</b><span id="clockTxt">บ่ายแก่ๆ</span></p>
+  <p class="hint">เลื่อนลงให้เวลาผ่านไป แล้วแตะสติ๊กเกอร์บนป้าย</p>
+</div>
+</div>
+
+<section class="end" id="end">
+  <h2>เดินผ่านป้ายนี้แล้ว อยากได้แผ่นไหน</h2>
+  <p>สติ๊กเกอร์กันน้ำ เคลือบเงา กระดาษมุกขาวนวล 5 ซม. แผ่นละ 25฿ เซ็ต 5 ลาย 99฿ LIMITED ลายละ 69 แผ่น พรีออเดอร์ถึง 20 ม.ค. 70 เริ่มส่ง 30 ม.ค. 70</p>
+  <div class="buy"><a class="btn" href="../?add=set#order">เอาครบเซ็ต 99฿</a><a class="btn alt" href="../#d-cat">ดูทีละลาย</a></div>
+</section>
 
 <section class="detail" id="detail" hidden aria-labelledby="dName">
   <div class="big" id="dBig"><span class="face"><img id="dImg" alt=""></span></div>
@@ -116,83 +191,131 @@ nav .links a{text-decoration:none;padding:10px 2px}
 <script src="../config.js"></script>
 <script>
 (()=>{
+/* ตำแหน่งสติ๊กเกอร์ในหน่วยของป้าย (1 หน่วย = 1 มม., ป้ายกว้าง 85 ซม.) สติ๊กเกอร์ 5 ซม. = 50 หน่วย */
 const D=[
- {id:'mk',name:'สุกี้น้ำอะไรแห้ง',quote:'ไปกิน MK กันมั้ย?',mean:'คำชวนไปกินข้าวด้วยกันที่จริงๆ แปลว่าอยากใช้เวลาด้วยกัน มาพร้อมหม้อสุกี้ผักเต็มหม้อ',occ:['ชวนเดตครั้งแรก','เพื่อนสายกิน','วาเลนไทน์'],c:'#9fcd5f',x:'4%',y:'6%',w:.31,r:-12,pad:'12%'},
- {id:'moon',name:'ราหูไม่อมจันทร์',quote:'คืนนี้พระจันทร์สวยเนอะ',mean:'มุกญี่ปุ่นที่เล่าต่อกันมาว่าใช้แทนคำว่า "ฉันรักเธอ" สารภาพแบบอ้อมโลก ให้พระจันทร์พูดแทน',occ:['สารภาพรัก','วาเลนไทน์','คนชอบดูดาว'],c:'#f3d34a',x:'64%',y:'4%',w:.3,r:10},
- {id:'ramen',name:'รามยอนอืดแล้ว',quote:'라면 먹고 갈래? (กินรามยอนก่อนกลับไหม)',mean:'ประโยคดังจากหนังเกาหลีที่ใครดูก็รู้ว่าไม่ได้ชวนกินรามยอนจริงๆ แต่ชวนอยู่ต่ออีกหน่อย',occ:['แฟนซีรีส์เกาหลี','วาเลนไทน์','คนรักมาม่า'],c:'#ec6a4c',x:'3%',y:'63%',w:.31,r:8},
- {id:'horse',name:'อาชาล่องลอย',quote:'ในวันที่เธอขอลา เรามีแต่ม้า เราขอโทษ',mean:'เล่นคำ "ลา" ที่แปลว่าบอกลา กับ "ลา" ที่เป็นสัตว์ หาลาไม่ทัน มีแต่ม้า ลายเดียวในเซ็ตที่เป็นสี่เหลี่ยม',occ:['รับปริญญา','เพื่อนลาออก ย้ายงาน','บอกลาแบบไม่ดราม่า'],c:'#c49a72',x:'63%',y:'64%',w:.33,r:-8,sq:1},
- {id:'cat',name:'แมวอยู่นี่',quote:'มาดูแมวที่ห้องเราไหม',mean:'ประโยคชวนสุดคลาสสิกของคนที่อยากให้แวะมาหา แต่เอาแมวมาอ้าง แมวส้มน้ำตาคลอตัวนี้คือตัวเอกของเซ็ต',occ:['วาเลนไทน์','ให้แฟนหรือคนคุย','ทาสแมว'],c:'#f6a94a',x:'28%',y:'27%',w:.44,r:-4,main:1}];
-const $=s=>document.querySelector(s);
-const sign=$('#sign'),detail=$('#detail'),back=$('#back'),street=$('#street');
+ {id:'mk',name:'สุกี้น้ำอะไรแห้ง',quote:'ไปกิน MK กันมั้ย?',mean:'คำชวนไปกินข้าวด้วยกันที่จริงๆ แปลว่าอยากใช้เวลาด้วยกัน มาพร้อมหม้อสุกี้ผักเต็มหม้อ',occ:['ชวนเดตครั้งแรก','เพื่อนสายกิน','วาเลนไทน์'],c:'#9fcd5f',cx:312,cy:206,r:-9,pad:'12%'},
+ {id:'horse',name:'อาชาล่องลอย',quote:'ในวันที่เธอขอลา เรามีแต่ม้า เราขอโทษ',mean:'เล่นคำ "ลา" ที่แปลว่าบอกลา กับ "ลา" ที่เป็นสัตว์ หาลาไม่ทัน มีแต่ม้า ลายเดียวในเซ็ตที่เป็นสี่เหลี่ยม',occ:['รับปริญญา','เพื่อนลาออก ย้ายงาน','บอกลาแบบไม่ดราม่า'],c:'#c49a72',cx:262,cy:392,r:-5,sq:1},
+ {id:'moon',name:'ราหูไม่อมจันทร์',quote:'คืนนี้พระจันทร์สวยเนอะ',mean:'มุกญี่ปุ่นที่เล่าต่อกันมาว่าใช้แทนคำว่า "ฉันรักเธอ" สารภาพแบบอ้อมโลก ให้พระจันทร์พูดแทน',occ:['สารภาพรัก','วาเลนไทน์','คนชอบดูดาว'],c:'#f3d34a',cx:626,cy:500,r:-12},
+ {id:'ramen',name:'รามยอนอืดแล้ว',quote:'라면 먹고 갈래? (กินรามยอนก่อนกลับไหม)',mean:'ประโยคดังจากหนังเกาหลีที่ใครดูก็รู้ว่าไม่ได้ชวนกินรามยอนจริงๆ แต่ชวนอยู่ต่ออีกหน่อย',occ:['แฟนซีรีส์เกาหลี','วาเลนไทน์','คนรักมาม่า'],c:'#ec6a4c',cx:500,cy:700,r:4,curved:1},
+ {id:'cat',name:'แมวอยู่นี่',quote:'มาดูแมวที่ห้องเราไหม',mean:'ประโยคชวนสุดคลาสสิกของคนที่อยากให้แวะมาหา แต่เอาแมวมาอ้าง แมวส้มน้ำตาคลอตัวนี้คือตัวเอกของเซ็ต',occ:['วาเลนไทน์','ให้แฟนหรือคนคุย','ทาสแมว'],c:'#f6a94a',cx:756,cy:368,r:7}];
+const VW=1000,VH=1500,SIZE=50;
+const $=s=>document.querySelector(s),root=document.documentElement;
+const rig=$('#rig'),detail=$('#detail'),back=$('#back'),track=$('#track');
 let stock=null,last=null;
 
-D.forEach((d,i)=>{
-  const b=document.createElement('button');
-  b.type='button';b.className='stk'+(d.sq?' sq':'')+(d.main?' main':'');
-  b.style.cssText=`--x:${d.x};--y:${d.y};--w:${d.w};--r:${d.r}deg;--i:${i}`;
-  b.setAttribute('aria-label',`ลาย ${d.name}: ${d.quote}`);
+D.forEach(d=>{
+  const b=document.createElement('button');b.type='button';
+  b.className='stk'+(d.sq?' sq':'')+(d.curved?' curved':'');
+  const w=d.sq?SIZE*1.08:SIZE;
+  b.style.cssText=`--x:${d.cx/VW*100}%;--y:${d.cy/VH*100}%;--w:${w/VW*100}%;--r:${d.r}deg`;
+  b.setAttribute('aria-label',`สติ๊กเกอร์ลาย ${d.name}: ${d.quote}`);b.dataset.id=d.id;
   const f=document.createElement('span');f.className='face';if(d.pad)f.style.padding=d.pad;
   const im=document.createElement('img');im.src=`../img/t-${d.id}.jpg`;im.alt='';im.decoding='async';
-  f.append(im);b.append(f);b.dataset.id=d.id;
-  b.addEventListener('click',()=>open(d,b));
-  sign.append(b);
+  f.append(im);b.append(f);b.addEventListener('click',()=>open(d,b));rig.append(b);
 });
 
+/* ---- เวลา: สีท้องฟ้าและแสงตามการเลื่อน ---- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const css=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+const K=[ // p, skyTop, skyBottom, building, wire
+ [0,'#4f97e3','#cfe6f7','#6c8098','#2a333d'],
+ [.32,'#5d8fd1','#f3dca8','#6b6f80','#262c35'],
+ [.52,'#3d4a8f','#f2884a','#3f3a4e','#1c1f27'],
+ [.7,'#1d2152','#8a466d','#1d1c2a','#14151b'],
+ [1,'#060a1d','#1b2142','#0c0d16','#0d0e14']];
+function sample(p,col){let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],t=Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0])));return css(mix(hex(a[col]),hex(b[col]),t))}
+const ramp=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+const T=[['บ่ายแก่ๆ',0],['แดดเย็น',.3],['พระอาทิตย์ตก',.5],['โพล้เพล้',.66],['ไฟถนนติดแล้ว',.8]];
+let ticking=false;
+function frame(){
+  ticking=false;
+  const r=track.getBoundingClientRect(),span=track.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/span));
+  const s=root.style;
+  s.setProperty('--skyT',sample(p,1));s.setProperty('--skyB',sample(p,2));s.setProperty('--bld',sample(p,3));s.setProperty('--wire',sample(p,4));
+  const sp=ramp(p,0,.62),sx=78-60*sp,sy=16+82*Math.pow(sp,1.6);
+  s.setProperty('--sunX',sx+'%');s.setProperty('--sunY',sy+'%');
+  s.setProperty('--sunC',css(mix([255,244,200],[255,120,60],ramp(p,.25,.55))));
+  s.setProperty('--sunG',`rgba(255,${Math.round(240-110*ramp(p,.25,.55))},${Math.round(200-150*ramp(p,.25,.55))},${(.55-.25*ramp(p,.5,.62)).toFixed(2)})`);
+  s.setProperty('--stars',ramp(p,.7,.95).toFixed(2));
+  s.setProperty('--win',ramp(p,.55,.8).toFixed(2));
+  s.setProperty('--cloudO',(0.9-0.6*ramp(p,.6,.9)).toFixed(2));
+  s.setProperty('--cloud',css(mix([255,255,255],[255,170,140],ramp(p,.35,.6))));
+  s.setProperty('--drift',p.toFixed(3));
+  const glow=ramp(p,.7,.82);s.setProperty('--glow',glow.toFixed(2));
+  /* แสงบนป้าย: กลางวันปกติ > เย็นอมส้ม > ค่ำมืดลงแต่โดนไฟส้มส่อง */
+  const dusk=ramp(p,.3,.55),dark=ramp(p,.55,.78);
+  s.setProperty('--br',(1-0.12*dusk-0.42*dark+0.18*glow).toFixed(3));
+  s.setProperty('--sep',(0.22*dusk+0.35*glow).toFixed(3));
+  s.setProperty('--sat',(1+0.15*dusk+0.3*glow).toFixed(3));
+  s.setProperty('--hue',(-6*glow).toFixed(1)+'deg');
+  /* เงาสติ๊กเกอร์ตามทิศแสง: กลางวันจากพระอาทิตย์ ค่ำจากไฟถนนขวาบน */
+  const lx=glow>0.3?-1.6:(sx-50)/-18; s.setProperty('--sx',lx.toFixed(1)+'px');s.setProperty('--sy',(2+2*dark).toFixed(1)+'px');
+  /* กล้องค่อยๆ เดินเข้าใกล้ป้าย ให้เห็นสติ๊กเกอร์ชัดตอนค่ำ */
+  const zMax=innerWidth<700?2.2:1.3; s.setProperty('--zoom',(1+(zMax-1)*ramp(p,.15,.85)).toFixed(3));
+  const h=15+6.5*p,hh=Math.floor(h),mm=Math.floor((h-hh)*60/5)*5;
+  $('#clock').textContent=`${hh}:${String(mm).padStart(2,'0')}`;
+  let lab=T[0][0];for(const t of T)if(p>=t[1])lab=t[0];$('#clockTxt').textContent=lab;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
+
+/* เงาวาวมุกขยับตามเมาส์ หรือการเอียงเครื่อง */
+const sheen=x=>root.style.setProperty('--gx',(15+x*70).toFixed(1)+'%');
+addEventListener('pointermove',e=>sheen(e.clientX/innerWidth),{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null)sheen(Math.min(1,Math.max(0,(e.gamma+45)/90)))},{passive:true});
+
+/* ---- หน้ารายละเอียด ---- */
 function fill(d){
   detail.style.setProperty('--c',d.c);detail.style.setProperty('--c2',d.c);
   $('#dBig').classList.toggle('sq',!!d.sq);$('#dBig .face').style.padding=d.pad||'';
   $('#dImg').src=`../img/t-${d.id}.jpg`;$('#dImg').alt=`สติ๊กเกอร์ลาย ${d.name}`;
   $('#dKick').textContent=`สติ๊กเกอร์ซิหลูด ${d.sq?'สี่เหลี่ยม 5×5':'วงกลม 5'} ซม. กันน้ำ เคลือบเงา มุกขาวนวล`;
   $('#dName').textContent=d.name;$('#dQuote').textContent=`“${d.quote}”`;$('#dMean').textContent=d.mean;
-  const ul=$('#dOcc');ul.replaceChildren(...d.occ.map(o=>{const li=document.createElement('li');li.textContent=o;return li}));
+  $('#dOcc').replaceChildren(...d.occ.map(o=>{const li=document.createElement('li');li.textContent=o;return li}));
   const left=stock?stock[d.id]:null,buy=$('#dBuy');
   if(left===0){buy.textContent='ลายนี้หมดแล้ว';buy.removeAttribute('href');buy.setAttribute('aria-disabled','true')}
   else{buy.textContent='สั่งลายนี้ 25฿';buy.href=`../?add=${d.id}#order`;buy.removeAttribute('aria-disabled')}
   $('#dLeft').textContent=left==null?'LIMITED ลายละ 69 แผ่น':left===0?'หมดแล้ว':`เหลือ ${left} แผ่น จาก 69`;
   $('#dMore').href=`../p/${d.id}/`;
 }
-function swap(fn,el,name){
-  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}
-  if(el)el.querySelector('.face').style.viewTransitionName=name;
-  const t=document.startViewTransition(()=>{if(el)el.querySelector('.face').style.viewTransitionName='';$('#dBig .face').style.viewTransitionName=name;fn()});
-  t.finished.finally(()=>{$('#dBig .face').style.viewTransitionName=''});
-}
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(){detail.hidden=false;back.hidden=false;track.inert=true;document.body.style.overflow='hidden'}
+function hide(){detail.hidden=true;back.hidden=true;track.inert=false;document.body.style.overflow=''}
 function open(d,el){
   last=el;
-  swap(()=>{fill(d);detail.hidden=false;back.hidden=false;street.inert=true;document.body.style.overflow='hidden'},el,'sticker');
-  history.pushState({id:d.id},'',`#${d.id}`);
-  setTimeout(()=>back.focus(),50);
+  if(document.startViewTransition&&!reduce()){
+    el.querySelector('.face').style.viewTransitionName='sticker';
+    const t=document.startViewTransition(()=>{el.querySelector('.face').style.viewTransitionName='';$('#dBig .face').style.viewTransitionName='sticker';fill(d);show()});
+    t.finished.finally(()=>{$('#dBig .face').style.viewTransitionName=''});
+  }else{fill(d);show()}
+  history.pushState({id:d.id},'',`#${d.id}`);setTimeout(()=>back.focus(),50);
 }
 function close(push){
   const el=last;
-  if(document.startViewTransition&&el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(document.startViewTransition&&el&&!reduce()){
     $('#dBig .face').style.viewTransitionName='sticker';
     const t=document.startViewTransition(()=>{$('#dBig .face').style.viewTransitionName='';el.querySelector('.face').style.viewTransitionName='sticker';hide()});
     t.finished.finally(()=>{el.querySelector('.face').style.viewTransitionName=''});
   }else hide();
   if(push)history.pushState({},'',location.pathname);
-  if(el)setTimeout(()=>el.focus(),50);
+  if(el)setTimeout(()=>el.focus({preventScroll:true}),50);
 }
-function hide(){detail.hidden=true;back.hidden=true;street.inert=false;document.body.style.overflow=''}
 back.addEventListener('click',()=>close(true));
 detail.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
 back.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
-addEventListener('popstate',()=>{const id=location.hash.slice(1),d=D.find(x=>x.id===id);if(d){fill(d);detail.hidden=false;back.hidden=false;street.inert=true}else if(!detail.hidden)close(false)});
-{const d=D.find(x=>x.id===location.hash.slice(1));if(d){last=sign.querySelector(`[data-id="${d.id}"]`);fill(d);detail.hidden=false;back.hidden=false;street.inert=true}}
+addEventListener('popstate',()=>{const d=D.find(x=>x.id===location.hash.slice(1));if(d){fill(d);show()}else if(!detail.hidden)close(false)});
+{const d=D.find(x=>x.id===location.hash.slice(1));if(d){last=rig.querySelector(`[data-id="${d.id}"]`);fill(d);show()}}
 
-/* เงาวาวมุกขยับตามเมาส์ หรือตามการเอียงเครื่อง */
-const sheen=x=>document.documentElement.style.setProperty('--gx',(15+x*70).toFixed(1)+'%');
-addEventListener('pointermove',e=>sheen(e.clientX/innerWidth),{passive:true});
-addEventListener('deviceorientation',e=>{if(e.gamma!=null)sheen(Math.min(1,Math.max(0,(e.gamma+45)/90)))},{passive:true});
-
-/* สต็อกจริง: ใช้แค่ตัวเลข และใส่ผ่าน textContent เท่านั้น */
+/* สต็อกจริง: รับแค่ตัวเลข ใส่ผ่าน textContent */
 const API=(window.SIHLUD_API_URL||'').trim();
 if(API&&!window.SIHLUD_DEMO){
   const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
   fetch(API,{signal:ac.signal}).then(r=>r.json()).then(j=>{
     if(!j||!j.ok||typeof j.stock!=='object')return;
     stock={};for(const d of D){const n=Number(j.stock[d.id]);stock[d.id]=Number.isFinite(n)&&n>=0?Math.floor(n):null}
-    for(const d of D){if(stock[d.id]===0){const s=document.createElement('span');s.className='sold';s.textContent='หมดแล้ว';sign.querySelector(`[data-id="${d.id}"]`).append(s)}}
+    for(const d of D)if(stock[d.id]===0){const s=document.createElement('span');s.className='sold';s.textContent='หมด';rig.querySelector(`[data-id="${d.id}"]`).append(s)}
   }).catch(()=>{});
 }
 })();

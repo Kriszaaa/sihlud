@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ซิหลูด ป้ายห้ามจอด ยกเว้นคนที่ใช่</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="ป้ายที่โดนสติ๊กเกอร์ซิหลูดแปะทับ 5 ลาย แตะแต่ละแผ่นเพื่อดูคำชวนและสั่งซื้อ">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800;900&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA ป้ายจราจรริมถนนตอนกลางคืน ที่โดนสติ๊กเกอร์ซิหลูดตบแปะทีละแผ่น แตะแผ่นไหน แผ่นนั้นลอกออกมาเล่าเรื่องตัวเอง */
+:root{--night:#0c0c0e;--ink:#f3f0ea;--muted:#aaa49b;--tape:#f39a3b;--red:#d6262c;--blue:#1d4f9e;--S:min(58vmin,520px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--night);color:var(--ink);font:16px/1.6 Anuphan,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,.disp{font-family:Kanit,sans-serif;margin:0;line-height:1.05}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #6ea0ff;outline-offset:4px}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lamp{position:fixed;left:50%;top:-30vh;width:120vmax;height:120vh;transform:translateX(-50%);pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,214,150,.13),transparent 55%)}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px)}
+.logo{font:900 24px/1 Kanit,sans-serif;text-decoration:none;background:var(--ink);color:var(--night);padding:4px 10px 6px;border-radius:6px;transform:rotate(-3deg)}
+nav .links{margin-inline-start:auto;display:flex;gap:18px;font-weight:600}
+nav .links a{text-decoration:none;padding:10px 2px}
+.pill{background:var(--tape);color:#151413;border-radius:999px;padding:10px 16px!important}
+
+/* street */
+.street{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 16px 32px;position:relative}
+.sign{position:relative;width:var(--S);aspect-ratio:1}
+.plate{position:absolute;inset:0;border-radius:50%;background:var(--blue);border:calc(var(--S)*.085) solid var(--red);box-shadow:0 0 0 calc(var(--S)*.014) #e9e9ea,0 30px 60px -20px rgba(0,0,0,.8);overflow:hidden}
+.plate::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:calc(var(--S)*.085);background:var(--red);transform:translate(-50%,-50%) rotate(45deg)}
+.bolt{position:absolute;width:calc(var(--S)*.03);aspect-ratio:1;border-radius:50%;background:#9b9ea3;box-shadow:inset 0 -2px 2px rgba(0,0,0,.4);left:50%;transform:translateX(-50%);z-index:1}
+.bolt.t{top:calc(var(--S)*.018)}.bolt.b{bottom:calc(var(--S)*.018)}
+.pole{width:calc(var(--S)*.06);height:calc(var(--S)*.16);background:linear-gradient(90deg,#5d6066,#c7c9cc 40%,#7a7d82);margin-top:-2px}
+.sub{background:#f2f2f0;color:#111;border:4px solid var(--red);border-radius:8px;padding:6px 18px 8px;font:800 clamp(16px,3.4vmin,24px)/1.2 Kanit,sans-serif;text-align:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
+.pole.low{height:calc(var(--S)*.22)}
+.hint{margin:18px 0 0;color:var(--muted);text-align:center}
+.pre{margin:4px 0 0;color:var(--muted);font-size:14px;text-align:center}
+
+/* stickers */
+.stk{position:absolute;z-index:2;padding:0;border:0;background:none;cursor:pointer;width:calc(var(--S)*var(--w));aspect-ratio:1;left:var(--x);top:var(--y);transform:rotate(var(--r));animation:slap .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.35s + var(--i)*.28s)}
+.stk .face{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:calc(var(--S)*.012) solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.25),0 18px 30px -12px rgba(0,0,0,.7);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.stk.sq .face{border-radius:10%}
+.stk img{width:100%;height:100%;object-fit:contain;display:block}
+.stk:hover .face,.stk:focus-visible .face{transform:translateY(-8px) rotate(-3deg) scale(1.04);box-shadow:0 14px 0 rgba(0,0,0,.2),0 30px 40px -14px rgba(0,0,0,.8)}
+.stk.main{z-index:3}
+.sold{position:absolute;left:-8%;right:-8%;top:44%;background:var(--tape);color:#111;font:900 calc(var(--S)*.045)/1.4 Kanit,sans-serif;text-align:center;transform:rotate(-14deg);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+@keyframes slap{0%{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) - 25deg)) scale(1.6)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
+
+/* detail */
+.detail{position:fixed;inset:0;z-index:20;background:var(--night);overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:96px max(5vw,20px) 48px;background:radial-gradient(circle at 28% 50%,color-mix(in srgb,var(--c) 26%,transparent),transparent 42%),var(--night)}
+.detail[hidden],.back[hidden]{display:none}
+.back{position:fixed;left:max(4vw,16px);top:72px;z-index:21;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--night);cursor:pointer;font-weight:600}
+.big{justify-self:center;width:min(100%,520px);aspect-ratio:1;border-radius:50%;background:#fff;border:14px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.3),0 40px 60px -20px rgba(0,0,0,.9);overflow:hidden;transform:rotate(-4deg)}
+.big.sq{border-radius:8%}
+.big img{width:100%;height:100%;object-fit:contain;display:block}
+.info{position:relative;max-width:560px}
+.kicker{margin:0 0 6px;color:var(--muted);font-weight:600}
+.info h2{font-size:clamp(44px,7vw,84px);font-weight:900}
+.quote{margin:16px 0;font:800 clamp(22px,3vw,30px)/1.3 Kanit,sans-serif;color:var(--c2)}
+.occ{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.occ li{border:1.5px solid var(--line,rgba(255,255,255,.3));border-radius:999px;padding:6px 14px;font-size:15px}
+.buy{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;border:2px solid var(--ink);font:800 18px/1 Kanit,sans-serif;text-decoration:none;background:var(--ink);color:var(--night);box-shadow:4px 4px 0 var(--tape)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tape)}
+.small{margin-top:18px;color:var(--muted);font-size:14px}
+.small a{color:var(--ink)}
+@media(max-width:760px){.detail{grid-template-columns:1fr;align-items:start;padding-top:128px}.big{width:min(70vw,340px);height:min(70vw,340px)}.detail{background:radial-gradient(circle at 50% 26%,color-mix(in srgb,var(--c) 26%,transparent),transparent 48%),var(--night)}nav .links a:not(.pill){display:none}}
+@media(prefers-reduced-motion:reduce){.stk{animation:none}.stk .face{transition:none}::view-transition-group(*){animation-duration:0s!important}}
+</style>
+</head>
+<body>
+<div class="lamp" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+<nav><a class="logo" href="../">ซิหลูด</a><span class="links"><a href="../gift/">ไกด์ของขวัญ</a><a class="pill" href="../#order">สั่งซื้อ</a></span></nav>
+
+<main class="street" id="street">
+  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ซิหลูด The silhouette collection</h1>
+  <div class="sign" id="sign">
+    <div class="plate" aria-hidden="true"></div>
+    <span class="bolt t" aria-hidden="true"></span><span class="bolt b" aria-hidden="true"></span>
+  </div>
+  <div class="pole" aria-hidden="true"></div>
+  <p class="sub">ห้ามจอด<br>ยกเว้นคนที่ใช่</p>
+  <div class="pole low" aria-hidden="true"></div>
+  <p class="hint">แตะสติ๊กเกอร์ที่แปะอยู่ เพื่อดูว่าแต่ละลายชวนอะไร</p>
+  <p class="pre" id="pre">แผ่นละ 25฿ / เซ็ต 5 ลาย 99฿ / พรีออเดอร์ถึง 20 ม.ค. 70</p>
+</main>
+
+<section class="detail" id="detail" hidden aria-labelledby="dName">
+  <div class="big" id="dBig"><img id="dImg" alt=""></div>
+  <div class="info">
+    <p class="kicker" id="dKick"></p>
+    <h2 id="dName"></h2>
+    <p class="quote" id="dQuote"></p>
+    <p id="dMean"></p>
+    <ul class="occ" id="dOcc"></ul>
+    <div class="buy">
+      <a class="btn" id="dBuy" href="../#order">สั่งลายนี้ 25฿</a>
+      <a class="btn alt" href="../?add=set#order">เอาครบเซ็ต 99฿</a>
+    </div>
+    <p class="small" id="dLeft"></p>
+    <p class="small"><a id="dMore" href="../">อ่านรายละเอียดลายนี้</a></p>
+  </div>
+</section>
+<button class="back" id="back" type="button" hidden>← กลับไปที่ป้าย</button>
+
+<script src="../config.js"></script>
+<script>
+(()=>{
+const D=[
+ {id:'mk',name:'สุกี้น้ำอะไรแห้ง',quote:'ไปกิน MK กันมั้ย?',mean:'คำชวนไปกินข้าวด้วยกันที่จริงๆ แปลว่าอยากใช้เวลาด้วยกัน มาพร้อมหม้อสุกี้ผักเต็มหม้อ',occ:['ชวนเดตครั้งแรก','เพื่อนสายกิน','วาเลนไทน์'],c:'#9fcd5f',x:'4%',y:'6%',w:.31,r:-12},
+ {id:'moon',name:'ราหูไม่อมจันทร์',quote:'คืนนี้พระจันทร์สวยเนอะ',mean:'มุกญี่ปุ่นที่เล่าต่อกันมาว่าใช้แทนคำว่า "ฉันรักเธอ" สารภาพแบบอ้อมโลก ให้พระจันทร์พูดแทน',occ:['สารภาพรัก','วาเลนไทน์','คนชอบดูดาว'],c:'#f3d34a',x:'64%',y:'4%',w:.3,r:10},
+ {id:'ramen',name:'รามยอนอืดแล้ว',quote:'라면 먹고 갈래? (กินรามยอนก่อนกลับไหม)',mean:'ประโยคดังจากหนังเกาหลีที่ใครดูก็รู้ว่าไม่ได้ชวนกินรามยอนจริงๆ แต่ชวนอยู่ต่ออีกหน่อย',occ:['แฟนซีรีส์เกาหลี','วาเลนไทน์','คนรักมาม่า'],c:'#ec6a4c',x:'3%',y:'63%',w:.31,r:8},
+ {id:'horse',name:'อาชาล่องลอย',quote:'ในวันที่เธอขอลา เรามีแต่ม้า เราขอโทษ',mean:'เล่นคำ "ลา" ที่แปลว่าบอกลา กับ "ลา" ที่เป็นสัตว์ หาลาไม่ทัน มีแต่ม้า ลายเดียวในเซ็ตที่เป็นสี่เหลี่ยม',occ:['รับปริญญา','เพื่อนลาออก ย้ายงาน','บอกลาแบบไม่ดราม่า'],c:'#c49a72',x:'66%',y:'64%',w:.29,r:-8,sq:1},
+ {id:'cat',name:'แมวอยู่นี่',quote:'มาดูแมวที่ห้องเราไหม',mean:'ประโยคชวนสุดคลาสสิกของคนที่อยากให้แวะมาหา แต่เอาแมวมาอ้าง แมวส้มน้ำตาคลอตัวนี้คือตัวเอกของเซ็ต',occ:['วาเลนไทน์','ให้แฟนหรือคนคุย','ทาสแมว'],c:'#f6a94a',x:'28%',y:'27%',w:.44,r:-4,main:1}];
+const $=s=>document.querySelector(s);
+const sign=$('#sign'),detail=$('#detail'),back=$('#back'),street=$('#street');
+let stock=null,last=null;
+
+D.forEach((d,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='stk'+(d.sq?' sq':'')+(d.main?' main':'');
+  b.style.cssText=`--x:${d.x};--y:${d.y};--w:${d.w};--r:${d.r}deg;--i:${i}`;
+  b.setAttribute('aria-label',`ลาย ${d.name}: ${d.quote}`);
+  const f=document.createElement('span');f.className='face';
+  const im=document.createElement('img');im.src=`../img/${d.id}.jpg`;im.alt='';im.decoding='async';
+  f.append(im);b.append(f);b.dataset.id=d.id;
+  b.addEventListener('click',()=>open(d,b));
+  sign.append(b);
+});
+
+function fill(d){
+  detail.style.setProperty('--c',d.c);detail.style.setProperty('--c2',d.c);
+  $('#dBig').classList.toggle('sq',!!d.sq);
+  $('#dImg').src=`../img/${d.id}.jpg`;$('#dImg').alt=`สติ๊กเกอร์ลาย ${d.name}`;
+  $('#dKick').textContent=`สติ๊กเกอร์ซิหลูด ${d.sq?'สี่เหลี่ยม 5×5':'วงกลม 5'} ซม. กันน้ำ เคลือบเงา มุกขาวนวล`;
+  $('#dName').textContent=d.name;$('#dQuote').textContent=`“${d.quote}”`;$('#dMean').textContent=d.mean;
+  const ul=$('#dOcc');ul.replaceChildren(...d.occ.map(o=>{const li=document.createElement('li');li.textContent=o;return li}));
+  const left=stock?stock[d.id]:null,buy=$('#dBuy');
+  if(left===0){buy.textContent='ลายนี้หมดแล้ว';buy.removeAttribute('href');buy.setAttribute('aria-disabled','true')}
+  else{buy.textContent='สั่งลายนี้ 25฿';buy.href=`../?add=${d.id}#order`;buy.removeAttribute('aria-disabled')}
+  $('#dLeft').textContent=left==null?'LIMITED ลายละ 69 แผ่น':left===0?'หมดแล้ว':`เหลือ ${left} แผ่น จาก 69`;
+  $('#dMore').href=`../p/${d.id}/`;
+}
+function swap(fn,el,name){
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}
+  if(el)el.querySelector('.face').style.viewTransitionName=name;
+  const t=document.startViewTransition(()=>{if(el)el.querySelector('.face').style.viewTransitionName='';$('#dBig').style.viewTransitionName=name;fn()});
+  t.finished.finally(()=>{$('#dBig').style.viewTransitionName=''});
+}
+function open(d,el){
+  last=el;
+  swap(()=>{fill(d);detail.hidden=false;back.hidden=false;street.inert=true;document.body.style.overflow='hidden'},el,'sticker');
+  history.pushState({id:d.id},'',`#${d.id}`);
+  setTimeout(()=>back.focus(),50);
+}
+function close(push){
+  const el=last;
+  if(document.startViewTransition&&el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    $('#dBig').style.viewTransitionName='sticker';
+    const t=document.startViewTransition(()=>{$('#dBig').style.viewTransitionName='';el.querySelector('.face').style.viewTransitionName='sticker';hide()});
+    t.finished.finally(()=>{el.querySelector('.face').style.viewTransitionName=''});
+  }else hide();
+  if(push)history.pushState({},'',location.pathname);
+  if(el)setTimeout(()=>el.focus(),50);
+}
+function hide(){detail.hidden=true;back.hidden=true;street.inert=false;document.body.style.overflow=''}
+back.addEventListener('click',()=>close(true));
+detail.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
+back.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
+addEventListener('popstate',()=>{const id=location.hash.slice(1),d=D.find(x=>x.id===id);if(d){fill(d);detail.hidden=false;back.hidden=false;street.inert=true}else if(!detail.hidden)close(false)});
+{const d=D.find(x=>x.id===location.hash.slice(1));if(d){last=sign.querySelector(`[data-id="${d.id}"]`);fill(d);detail.hidden=false;back.hidden=false;street.inert=true}}
+
+/* สต็อกจริง: ใช้แค่ตัวเลข และใส่ผ่าน textContent เท่านั้น */
+const API=(window.SIHLUD_API_URL||'').trim();
+if(API&&!window.SIHLUD_DEMO){
+  const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
+  fetch(API,{signal:ac.signal}).then(r=>r.json()).then(j=>{
+    if(!j||!j.ok||typeof j.stock!=='object')return;
+    stock={};for(const d of D){const n=Number(j.stock[d.id]);stock[d.id]=Number.isFinite(n)&&n>=0?Math.floor(n):null}
+    for(const d of D){if(stock[d.id]===0){const s=document.createElement('span');s.className='sold';s.textContent='หมดแล้ว';sign.querySelector(`[data-id="${d.id}"]`).append(s)}}
+  }).catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>

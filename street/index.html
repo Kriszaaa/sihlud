@@ -41,23 +41,26 @@ nav .links a{text-decoration:none;padding:10px 2px}
 .hint{margin:18px 0 0;color:var(--muted);text-align:center}
 .pre{margin:4px 0 0;color:var(--muted);font-size:14px;text-align:center}
 
-/* stickers */
-.stk{position:absolute;z-index:2;padding:0;border:0;background:none;cursor:pointer;width:calc(var(--S)*var(--w));aspect-ratio:1;left:var(--x);top:var(--y);transform:rotate(var(--r));animation:slap .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.35s + var(--i)*.28s)}
-.stk .face{display:block;width:100%;height:100%;border-radius:50%;background:#fff;border:calc(var(--S)*.012) solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.25),0 18px 30px -12px rgba(0,0,0,.7);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.stk.sq .face{border-radius:10%}
-.stk img{width:100%;height:100%;object-fit:contain;display:block}
-.stk:hover .face,.stk:focus-visible .face{transform:translateY(-8px) rotate(-3deg) scale(1.04);box-shadow:0 14px 0 rgba(0,0,0,.2),0 30px 40px -14px rgba(0,0,0,.8)}
+/* stickers: ให้เหมือนของจริง กระดาษขาวบาง ลายอยู่กลางวง ขอบขาวรอบ มุกขาวนวลมีเงาวาวอ่อนๆ เงาตกกระทบน้อย */
+.stk{position:absolute;z-index:2;padding:0;border:0;background:none;cursor:pointer;width:calc(var(--S)*var(--w));aspect-ratio:1;left:var(--x);top:var(--y);transform:rotate(var(--r));animation:slap .45s cubic-bezier(.25,1.25,.5,1) both;animation-delay:calc(.35s + var(--i)*.28s)}
+.stk.sq{aspect-ratio:1.12}
+.face{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:#fdfcf9;padding:9%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 .5px 0 rgba(0,0,0,.3),0 1.5px 2px rgba(0,0,0,.35),0 6px 12px -6px rgba(0,0,0,.55);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.sq .face{border-radius:3%;padding:6%}
+.face img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.5) 45%,rgba(255,250,238,.35) 49%,transparent 58%);background-size:260% 260%;background-position:var(--gx,30%) 50%;mix-blend-mode:soft-light;transition:background-position .5s ease}
+.stk:hover .face,.stk:focus-visible .face{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 1px 0 rgba(0,0,0,.25),0 4px 6px rgba(0,0,0,.3),0 14px 20px -8px rgba(0,0,0,.6)}
+.stk:hover .face::after{background-position:85% 50%}
 .stk.main{z-index:3}
-.sold{position:absolute;left:-8%;right:-8%;top:44%;background:var(--tape);color:#111;font:900 calc(var(--S)*.045)/1.4 Kanit,sans-serif;text-align:center;transform:rotate(-14deg);box-shadow:0 4px 10px rgba(0,0,0,.4)}
-@keyframes slap{0%{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) - 25deg)) scale(1.6)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
+.sold{position:absolute;left:-8%;right:-8%;top:44%;background:var(--tape);color:#111;font:900 calc(var(--S)*.045)/1.4 Kanit,sans-serif;text-align:center;transform:rotate(-14deg);box-shadow:0 2px 5px rgba(0,0,0,.4);opacity:.95}
+@keyframes slap{0%{opacity:0;transform:translateY(-14px) rotate(calc(var(--r) - 8deg)) scale(1.18)}55%{opacity:1}100%{opacity:1;transform:rotate(var(--r)) scale(1)}}
 
 /* detail */
 .detail{position:fixed;inset:0;z-index:20;background:var(--night);overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:96px max(5vw,20px) 48px;background:radial-gradient(circle at 28% 50%,color-mix(in srgb,var(--c) 26%,transparent),transparent 42%),var(--night)}
 .detail[hidden],.back[hidden]{display:none}
 .back{position:fixed;left:max(4vw,16px);top:72px;z-index:21;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--night);cursor:pointer;font-weight:600}
-.big{justify-self:center;width:min(100%,520px);aspect-ratio:1;border-radius:50%;background:#fff;border:14px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.3),0 40px 60px -20px rgba(0,0,0,.9);overflow:hidden;transform:rotate(-4deg)}
-.big.sq{border-radius:8%}
-.big img{width:100%;height:100%;object-fit:contain;display:block}
+.big{justify-self:center;width:min(100%,500px);aspect-ratio:1;transform:rotate(-4deg)}
+.big.sq{aspect-ratio:1.12;width:min(100%,520px)}
+.big .face{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 1px 0 rgba(0,0,0,.3),0 3px 4px rgba(0,0,0,.35),0 30px 50px -24px rgba(0,0,0,.85)}
 .info{position:relative;max-width:560px}
 .kicker{margin:0 0 6px;color:var(--muted);font-weight:600}
 .info h2{font-size:clamp(44px,7vw,84px);font-weight:900}
@@ -70,7 +73,7 @@ nav .links a{text-decoration:none;padding:10px 2px}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tape)}
 .small{margin-top:18px;color:var(--muted);font-size:14px}
 .small a{color:var(--ink)}
-@media(max-width:760px){.detail{grid-template-columns:1fr;align-items:start;padding-top:128px}.big{width:min(70vw,340px);height:min(70vw,340px)}.detail{background:radial-gradient(circle at 50% 26%,color-mix(in srgb,var(--c) 26%,transparent),transparent 48%),var(--night)}nav .links a:not(.pill){display:none}}
+@media(max-width:760px){.detail{grid-template-columns:1fr;align-items:start;padding-top:128px}.big{width:min(70vw,340px)}.big.sq{width:min(78vw,360px)}.detail{background:radial-gradient(circle at 50% 26%,color-mix(in srgb,var(--c) 26%,transparent),transparent 48%),var(--night)}nav .links a:not(.pill){display:none}}
 @media(prefers-reduced-motion:reduce){.stk{animation:none}.stk .face{transition:none}::view-transition-group(*){animation-duration:0s!important}}
 </style>
 </head>
@@ -93,7 +96,7 @@ nav .links a{text-decoration:none;padding:10px 2px}
 </main>
 
 <section class="detail" id="detail" hidden aria-labelledby="dName">
-  <div class="big" id="dBig"><img id="dImg" alt=""></div>
+  <div class="big" id="dBig"><span class="face"><img id="dImg" alt=""></span></div>
   <div class="info">
     <p class="kicker" id="dKick"></p>
     <h2 id="dName"></h2>
@@ -114,10 +117,10 @@ nav .links a{text-decoration:none;padding:10px 2px}
 <script>
 (()=>{
 const D=[
- {id:'mk',name:'สุกี้น้ำอะไรแห้ง',quote:'ไปกิน MK กันมั้ย?',mean:'คำชวนไปกินข้าวด้วยกันที่จริงๆ แปลว่าอยากใช้เวลาด้วยกัน มาพร้อมหม้อสุกี้ผักเต็มหม้อ',occ:['ชวนเดตครั้งแรก','เพื่อนสายกิน','วาเลนไทน์'],c:'#9fcd5f',x:'4%',y:'6%',w:.31,r:-12},
+ {id:'mk',name:'สุกี้น้ำอะไรแห้ง',quote:'ไปกิน MK กันมั้ย?',mean:'คำชวนไปกินข้าวด้วยกันที่จริงๆ แปลว่าอยากใช้เวลาด้วยกัน มาพร้อมหม้อสุกี้ผักเต็มหม้อ',occ:['ชวนเดตครั้งแรก','เพื่อนสายกิน','วาเลนไทน์'],c:'#9fcd5f',x:'4%',y:'6%',w:.31,r:-12,pad:'12%'},
  {id:'moon',name:'ราหูไม่อมจันทร์',quote:'คืนนี้พระจันทร์สวยเนอะ',mean:'มุกญี่ปุ่นที่เล่าต่อกันมาว่าใช้แทนคำว่า "ฉันรักเธอ" สารภาพแบบอ้อมโลก ให้พระจันทร์พูดแทน',occ:['สารภาพรัก','วาเลนไทน์','คนชอบดูดาว'],c:'#f3d34a',x:'64%',y:'4%',w:.3,r:10},
  {id:'ramen',name:'รามยอนอืดแล้ว',quote:'라면 먹고 갈래? (กินรามยอนก่อนกลับไหม)',mean:'ประโยคดังจากหนังเกาหลีที่ใครดูก็รู้ว่าไม่ได้ชวนกินรามยอนจริงๆ แต่ชวนอยู่ต่ออีกหน่อย',occ:['แฟนซีรีส์เกาหลี','วาเลนไทน์','คนรักมาม่า'],c:'#ec6a4c',x:'3%',y:'63%',w:.31,r:8},
- {id:'horse',name:'อาชาล่องลอย',quote:'ในวันที่เธอขอลา เรามีแต่ม้า เราขอโทษ',mean:'เล่นคำ "ลา" ที่แปลว่าบอกลา กับ "ลา" ที่เป็นสัตว์ หาลาไม่ทัน มีแต่ม้า ลายเดียวในเซ็ตที่เป็นสี่เหลี่ยม',occ:['รับปริญญา','เพื่อนลาออก ย้ายงาน','บอกลาแบบไม่ดราม่า'],c:'#c49a72',x:'66%',y:'64%',w:.29,r:-8,sq:1},
+ {id:'horse',name:'อาชาล่องลอย',quote:'ในวันที่เธอขอลา เรามีแต่ม้า เราขอโทษ',mean:'เล่นคำ "ลา" ที่แปลว่าบอกลา กับ "ลา" ที่เป็นสัตว์ หาลาไม่ทัน มีแต่ม้า ลายเดียวในเซ็ตที่เป็นสี่เหลี่ยม',occ:['รับปริญญา','เพื่อนลาออก ย้ายงาน','บอกลาแบบไม่ดราม่า'],c:'#c49a72',x:'63%',y:'64%',w:.33,r:-8,sq:1},
  {id:'cat',name:'แมวอยู่นี่',quote:'มาดูแมวที่ห้องเราไหม',mean:'ประโยคชวนสุดคลาสสิกของคนที่อยากให้แวะมาหา แต่เอาแมวมาอ้าง แมวส้มน้ำตาคลอตัวนี้คือตัวเอกของเซ็ต',occ:['วาเลนไทน์','ให้แฟนหรือคนคุย','ทาสแมว'],c:'#f6a94a',x:'28%',y:'27%',w:.44,r:-4,main:1}];
 const $=s=>document.querySelector(s);
 const sign=$('#sign'),detail=$('#detail'),back=$('#back'),street=$('#street');
@@ -128,8 +131,8 @@ D.forEach((d,i)=>{
   b.type='button';b.className='stk'+(d.sq?' sq':'')+(d.main?' main':'');
   b.style.cssText=`--x:${d.x};--y:${d.y};--w:${d.w};--r:${d.r}deg;--i:${i}`;
   b.setAttribute('aria-label',`ลาย ${d.name}: ${d.quote}`);
-  const f=document.createElement('span');f.className='face';
-  const im=document.createElement('img');im.src=`../img/${d.id}.jpg`;im.alt='';im.decoding='async';
+  const f=document.createElement('span');f.className='face';if(d.pad)f.style.padding=d.pad;
+  const im=document.createElement('img');im.src=`../img/t-${d.id}.jpg`;im.alt='';im.decoding='async';
   f.append(im);b.append(f);b.dataset.id=d.id;
   b.addEventListener('click',()=>open(d,b));
   sign.append(b);
@@ -137,8 +140,8 @@ D.forEach((d,i)=>{
 
 function fill(d){
   detail.style.setProperty('--c',d.c);detail.style.setProperty('--c2',d.c);
-  $('#dBig').classList.toggle('sq',!!d.sq);
-  $('#dImg').src=`../img/${d.id}.jpg`;$('#dImg').alt=`สติ๊กเกอร์ลาย ${d.name}`;
+  $('#dBig').classList.toggle('sq',!!d.sq);$('#dBig .face').style.padding=d.pad||'';
+  $('#dImg').src=`../img/t-${d.id}.jpg`;$('#dImg').alt=`สติ๊กเกอร์ลาย ${d.name}`;
   $('#dKick').textContent=`สติ๊กเกอร์ซิหลูด ${d.sq?'สี่เหลี่ยม 5×5':'วงกลม 5'} ซม. กันน้ำ เคลือบเงา มุกขาวนวล`;
   $('#dName').textContent=d.name;$('#dQuote').textContent=`“${d.quote}”`;$('#dMean').textContent=d.mean;
   const ul=$('#dOcc');ul.replaceChildren(...d.occ.map(o=>{const li=document.createElement('li');li.textContent=o;return li}));
@@ -151,8 +154,8 @@ function fill(d){
 function swap(fn,el,name){
   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}
   if(el)el.querySelector('.face').style.viewTransitionName=name;
-  const t=document.startViewTransition(()=>{if(el)el.querySelector('.face').style.viewTransitionName='';$('#dBig').style.viewTransitionName=name;fn()});
-  t.finished.finally(()=>{$('#dBig').style.viewTransitionName=''});
+  const t=document.startViewTransition(()=>{if(el)el.querySelector('.face').style.viewTransitionName='';$('#dBig .face').style.viewTransitionName=name;fn()});
+  t.finished.finally(()=>{$('#dBig .face').style.viewTransitionName=''});
 }
 function open(d,el){
   last=el;
@@ -163,8 +166,8 @@ function open(d,el){
 function close(push){
   const el=last;
   if(document.startViewTransition&&el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    $('#dBig').style.viewTransitionName='sticker';
-    const t=document.startViewTransition(()=>{$('#dBig').style.viewTransitionName='';el.querySelector('.face').style.viewTransitionName='sticker';hide()});
+    $('#dBig .face').style.viewTransitionName='sticker';
+    const t=document.startViewTransition(()=>{$('#dBig .face').style.viewTransitionName='';el.querySelector('.face').style.viewTransitionName='sticker';hide()});
     t.finished.finally(()=>{el.querySelector('.face').style.viewTransitionName=''});
   }else hide();
   if(push)history.pushState({},'',location.pathname);
@@ -176,6 +179,11 @@ detail.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
 back.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
 addEventListener('popstate',()=>{const id=location.hash.slice(1),d=D.find(x=>x.id===id);if(d){fill(d);detail.hidden=false;back.hidden=false;street.inert=true}else if(!detail.hidden)close(false)});
 {const d=D.find(x=>x.id===location.hash.slice(1));if(d){last=sign.querySelector(`[data-id="${d.id}"]`);fill(d);detail.hidden=false;back.hidden=false;street.inert=true}}
+
+/* เงาวาวมุกขยับตามเมาส์ หรือตามการเอียงเครื่อง */
+const sheen=x=>document.documentElement.style.setProperty('--gx',(15+x*70).toFixed(1)+'%');
+addEventListener('pointermove',e=>sheen(e.clientX/innerWidth),{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null)sheen(Math.min(1,Math.max(0,(e.gamma+45)/90)))},{passive:true});
 
 /* สต็อกจริง: ใช้แค่ตัวเลข และใส่ผ่าน textContent เท่านั้น */
 const API=(window.SIHLUD_API_URL||'').trim();
